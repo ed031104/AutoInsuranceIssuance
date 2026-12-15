@@ -1,0 +1,21 @@
+namespace AutoInsuranceIssuance.Domain.Entities;
+
+public class Coverage
+{
+    public int Id {get; init;}
+    public string Name {get; init;}
+    public string Description {get; init;}
+    public decimal Ammount {get; init;} 
+    
+    private Coverage()
+    {
+    }
+    
+    public Coverage(string name, string description ,decimal ammount)
+    {
+        Name = name;
+        Description = description;
+        Ammount = ammount < 0 ? throw new ArgumentOutOfRangeException(nameof(ammount)) : ammount;
+    }
+    
+}
