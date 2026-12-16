@@ -8,9 +8,7 @@
 
     <ItemGroup>
       <Folder Include="Abstractions\Services\" />
-      <Folder Include="Features\Abstractions\" />
       <Folder Include="Features\Customer\" />
-      <Folder Include="Features\Policies\" />
       <Folder Include="Features\Vehicle\" />
     </ItemGroup>
 
