@@ -6,7 +6,7 @@ public class Coverage
     public string Name {get; init;}
     public string Description {get; init;}
     public decimal Ammount {get; init;} 
-    
+    public ICollection<Policy> Policies { get; init; } = new List<Policy>();
     private Coverage()
     {
     }
