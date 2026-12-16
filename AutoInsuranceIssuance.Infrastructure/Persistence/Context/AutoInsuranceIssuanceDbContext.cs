@@ -18,11 +18,8 @@ public class AutoInsuranceIssuanceDbContext : DbContext
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(CoverageConfiguration).Assembly);
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(CustomerConfiguration).Assembly);
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(VehicleConfiguration).Assembly);
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(PolicyConfiguration).Assembly);
-        
+        modelBuilder.ApplyConfigurationsFromAssembly(
+            typeof(AutoInsuranceIssuanceDbContext).Assembly);
         base.OnModelCreating(modelBuilder);
     }
 }
