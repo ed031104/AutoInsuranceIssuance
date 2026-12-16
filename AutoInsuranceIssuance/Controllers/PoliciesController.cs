@@ -1,3 +1,9 @@
+using AutoInsuranceIssuance.Application.Features.Policies;
+using AutoInsuranceIssuance.Application.Features.Policies.CancelPolicy;
+using AutoInsuranceIssuance.Application.Features.Policies.CreatePolicy;
+using AutoInsuranceIssuance.Application.Features.Policies.GetPolicies;
+using AutoInsuranceIssuance.Application.Features.Policies.GetPolicy;
+using AutoInsuranceIssuance.extension;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AutoInsuranceIssuance.Controllers;
@@ -5,32 +11,67 @@ namespace AutoInsuranceIssuance.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Produces("application/json")]
-public class PoliciesController : ControllerBase
+public class PoliciesController(
+    CreatePolicyUseCase createPolicyUseCase,
+    CancelPolicyUseCase cancelPolicyUseCase,
+    GetPolicyUseCase getPolicyUseCase,
+    GetPoliciesResponse getPoliciesUseCase
+) : ControllerBase
 {
     [HttpPost]
-    [Route("/api/policies/issue")]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status200OK)]
-    public Task<ActionResult> Issue(CancellationToken cancellationToken)
+    [Route("/issue")]
+    [ProducesResponseType(typeof(CreatePolicyResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult> Issue([FromBody] CreatePolicyRequest request, CancellationToken cancellationToken)
     {
-        return Task.FromResult<ActionResult>(new OkResult());
+        var result = await createPolicyUseCase.ExecuteAsync(request, cancellationToken);
+        return result.IsSuccess
+            ? CreatedAtAction(nameof(Get), new { policyNumber = result.Value.PolicyNumber }, result.Value)
+            : result.ToProblemDetails();
     }
 
     [HttpGet]
-    [Route("{string:policyNumber}")]
-    public Task<ActionResult> Get(string policyNumber, CancellationToken cancellationToken)
+    [Route("{int:policyNumber}")]
+    [ProducesResponseType(typeof(GetPolicyResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<ActionResult> Get(int policyNumber, CancellationToken cancellationToken)
     {
-        return Task.FromResult<ActionResult>(new OkResult());
+        var result = await getPolicyUseCase.ExecuteAsync(policyNumber, cancellationToken);
+        return result.IsSuccess
+            ? Ok(result.Value)
+            : result.ToProblemDetails();
     }
-    
+
     [HttpGet]
-    public Task<ActionResult> GetAll(CancellationToken cancellationToken)
+    [Route("")]
+    [ProducesResponseType(typeof(GetPoliciesResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<ActionResult> GetAll(CancellationToken cancellationToken)
     {
-        return Task.FromResult<ActionResult>(new OkResult());
+        var result = await getPoliciesUseCase.ExecuteAsync(cancellationToken);
+        return result.IsSuccess
+            ? Ok(result.Value)
+            : result.ToProblemDetails();
     }
-    
-    [HttpDelete("{string:policyNumber}")]
-    public Task<ActionResult> Delete(string policyNumber, CancellationToken cancellationToken)
+
+    [HttpDelete("{int:id}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<ActionResult> Cancel(int id, CancellationToken cancellationToken)
     {
-        return Task.FromResult<ActionResult>(new OkResult());
+        var result = await cancelPolicyUseCase.ExecuteAsync(id, cancellationToken);
+        return result.IsSuccess
+            ? Ok()
+            : result.ToProblemDetails();
     }
 }
