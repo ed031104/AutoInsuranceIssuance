@@ -18,8 +18,13 @@ public class AutoInsuranceIssuanceDbContext : DbContext
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+        
+        modelBuilder.HasSequence<int>("PolicyNumberSequence", "dbo")
+            .StartsAt(1)
+            .IncrementsBy(1);
+        
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(AutoInsuranceIssuanceDbContext).Assembly);
-        base.OnModelCreating(modelBuilder);
     }
 }
