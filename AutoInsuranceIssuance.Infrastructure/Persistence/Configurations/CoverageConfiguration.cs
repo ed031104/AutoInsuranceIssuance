@@ -15,6 +15,7 @@ public class CoverageConfiguration
         
         builder.Property(x => x.Id)
             .HasColumnName("CoverageId")
+            .HasColumnType("int")
             .ValueGeneratedOnAdd();
         
         builder.Property(x => x.Name)
@@ -33,5 +34,26 @@ public class CoverageConfiguration
             .HasColumnName("CoverageAmount")
             .IsRequired()
             .HasColumnType("decimal(18,2)");
+        
+        builder.HasData(
+            new Coverage(
+                "Responsabilidad civil", 
+                "Cubre los daños causados a terceros.", 
+                10000m,
+                -1
+            ),
+            new Coverage(
+                "Colisión", 
+                "Cubre los daños a tu vehículo en caso de colisión.", 
+                5000m,
+                -2
+            ),
+            new Coverage(
+                "Integral", 
+                "Cubre los daños a tu vehículo por eventos no relacionados con colisiones.", 
+                7000m,
+                -3
+                )
+        );
     }
 }

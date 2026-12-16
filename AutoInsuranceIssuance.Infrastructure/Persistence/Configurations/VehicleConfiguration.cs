@@ -37,5 +37,29 @@ public class VehicleConfiguration
         builder.Property(x => x.CommercialValue)
             .HasColumnName("VehicleCommercialValue")
             .HasColumnType("decimal(18,2)");
+        
+        builder.HasData(
+            new Vehicle(
+                -1, 
+                "Toyota Camry", 
+                "LE", 
+                "2020", 
+                25000m
+            ),
+            new Vehicle(
+                -2, 
+                "Honda Accord", 
+                "EX", 
+                "2019", 
+                22000m
+            ),
+            new Vehicle(
+                -3, 
+                "Ford Mustang", 
+                "GT", 
+                "2021", 
+                35000m
+            )
+        );
     }
 }

@@ -36,5 +36,14 @@ public class CustomerConfiguration
             .HasColumnType("nvarchar")
             .IsRequired()
             .HasMaxLength(100);
+        
+        builder.HasData(
+            new Customer(
+                1, 
+                "John Doe", 
+                "123456789", 
+                "john.doe@example.com"
+            )
+        );
     }
 }
