@@ -16,6 +16,8 @@ public class Vehicle
     
     public decimal CommercialValue {get; init;}
     
+    public ICollection<Policy> Policies {get; init;} = new List<Policy>();
+    
     private Vehicle()
     {
     }

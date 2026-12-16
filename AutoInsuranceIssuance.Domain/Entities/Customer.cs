@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.Contracts;
 
 namespace AutoInsuranceIssuance.Domain.Entities;
 
@@ -14,6 +15,12 @@ public class Customer
     
     [Required]
     public string Email {get; init;}
+    
+    // relationship one to one
+    
+    public ICollection<Policy> Policies {get; init;} = new List<Policy>(); 
+    
+    
     
     private Customer()
     {

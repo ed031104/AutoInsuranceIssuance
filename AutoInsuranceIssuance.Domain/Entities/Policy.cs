@@ -4,16 +4,20 @@ namespace AutoInsuranceIssuance.Domain.Entities;
 
 public class Policy
 {
-    public int id {get; init;}
+    public int Id {get; init;}
     
     [Required]
     public string Number {get; init;}
     
     [Required]
-    public Customer Customer  {get; init;}
+    public int CustomerId {get; init;}
+
+    public Customer Customer { get; init; } = null!;
     
     [Required]
-    public Vehicle Vehicle  {get; init;}
+    public int  VehicleId {get; init;}
+
+    public Vehicle Vehicle { get; init; } = null!;
     
     [Required]
     public DateTime DateOfIssue {get; init;}
