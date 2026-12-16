@@ -3,7 +3,6 @@ using AutoInsuranceIssuance.Infrastructure.Options;
 using AutoInsuranceIssuance.Infrastructure.Persistence.Context;
 using AutoInsuranceIssuance.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
@@ -20,7 +19,7 @@ public static class DependencyInjection
             options.UseSqlServer(configuration);
         });
 
-        services.AddTransient(typeof(IGenericRespository<>), typeof(IGenericRespository<>));
+        services.AddTransient(typeof(IGenericRespository<>), typeof(GenericRespository<>));
         services.AddScoped<IPolicyRepository, PolicyRepository>();
 
         return services;
