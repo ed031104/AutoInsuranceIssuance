@@ -5,30 +5,56 @@ namespace AutoInsuranceIssuance.extension;
 
 public static class ResultExtensions
 {
-    public static ActionResult ToProblemDetails<T>(this Result<T> result)
+    public static ActionResult ToProblemDetails<T>(this ResultT<T> resultT)
     {
-        if (result.IsSuccess || result.Error is null)
-            throw new InvalidOperationException("No se puede convertir un resultado exitoso en error.");
+        if (resultT.IsSuccess || resultT.Error is null)
+            throw new InvalidOperationException("can't convert a successful result to an error.");
 
-        var statusCode = result.Error.Type switch
+        var statusCode = GetTypeError(resultT.Error.Type);
+
+        var problemDetails = new ProblemDetails
+        {
+            Status = statusCode,
+            Title = nameof(resultT.Error.Code),
+            Detail = resultT.Error.Description
+        };
+
+        return new ObjectResult(problemDetails)
+        {
+            StatusCode = statusCode
+        };
+    }
+
+
+    public static ActionResult ToProblemDetails(this Result resultT)
+    {
+        if (resultT.IsSuccess || resultT.Error is null)
+            throw new InvalidOperationException("can't convert a successful result to an error.");
+
+        var statusCode = GetTypeError(resultT.Error.Type);
+
+        var problemDetails = new ProblemDetails
+        {
+            Status = statusCode,
+            Title = nameof(resultT.Error.Code),
+            Detail = resultT.Error.Description
+        };
+
+        return new ObjectResult(problemDetails)
+        {
+            StatusCode = statusCode
+        };
+    }
+
+    public static int GetTypeError(Errortype type)
+    {
+        return type switch
         {
             Errortype.Validation => StatusCodes.Status400BadRequest,
             Errortype.NotFound => StatusCodes.Status404NotFound,
             Errortype.Conflict => StatusCodes.Status409Conflict,
             Errortype.BusinessRule => StatusCodes.Status422UnprocessableEntity,
             _ => StatusCodes.Status500InternalServerError
-        };
-
-        var problemDetails = new ProblemDetails
-        {
-            Status = statusCode,
-            Title = result.Error.Code,
-            Detail = result.Error.Description
-        };
-
-        return new ObjectResult(problemDetails)
-        {
-            StatusCode = statusCode
         };
     }
 }
