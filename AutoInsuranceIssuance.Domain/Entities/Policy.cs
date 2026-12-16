@@ -21,10 +21,10 @@ public class Policy
     [Required] public int VehicleId { get; init; }
 
     public Vehicle Vehicle { get; init; } = null!;
-    
+
     public ICollection<Coverage> Coverages { get; init; } = new List<Coverage>();
 
-    public void SetCoverage(IEnumerable<Coverage> coverages)
+    public void AssignCoverages(IEnumerable<Coverage> coverages)
     {
         ArgumentNullException.ThrowIfNull(coverages, nameof(coverages));
         var coverageList = coverages.ToList();
@@ -45,6 +45,8 @@ public class Policy
     {
     }
 
+    #region constructors
+
     private Policy(string number, Customer customer, Vehicle vehicle, DateTime dateOfIssue, decimal sumInsured,
         decimal totalPremium)
     {
@@ -63,4 +65,6 @@ public class Policy
     {
         return new Policy(number, customer, vehicle, dateOfIssue, sumInsured, totalPremium);
     }
+
+    #endregion
 }
