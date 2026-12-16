@@ -14,6 +14,8 @@ public class Policy
 
     [Required] public decimal TotalPremium { get; private set; }
 
+    [Required] public bool IsActive { get; private set; } = true;
+
     [Required] public int CustomerId { get; init; }
 
     public Customer Customer { get; init; } = null!;
@@ -24,7 +26,17 @@ public class Policy
 
     public ICollection<Coverage> Coverages { get; init; } = new List<Coverage>();
 
-    public void AssignCoverages(IEnumerable<Coverage> coverages)
+    public void Cancel()
+    {
+        IsActive = false;
+    }
+    public void CalculateTotalPremium(IEnumerable<Coverage> coverages)
+    {
+        AssignCoverages(coverages);
+        TotalPremium = Coverages.Sum(c => c.Ammount);
+    }
+
+    private void AssignCoverages(IEnumerable<Coverage> coverages)
     {
         ArgumentNullException.ThrowIfNull(coverages, nameof(coverages));
         var coverageList = coverages.ToList();
@@ -36,19 +48,14 @@ public class Policy
         }
     }
 
-    public void CalculateTotalPremium()
-    {
-        TotalPremium = Coverages.Sum(c => c.Ammount);
-    }
-
-    private Policy()
-    {
-    }
-
     #region constructors
 
+    public Policy()
+    {
+    }
+
     private Policy(string number, Customer customer, Vehicle vehicle, DateTime dateOfIssue, decimal sumInsured,
-        decimal totalPremium)
+        bool isActive = true)
     {
         ArgumentException.ThrowIfNullOrEmpty(number, nameof(number));
 
@@ -57,13 +64,13 @@ public class Policy
         Vehicle = vehicle;
         DateOfIssue = dateOfIssue;
         SumInsured = sumInsured < 0 ? throw new ArgumentOutOfRangeException(nameof(sumInsured)) : sumInsured;
-        TotalPremium = totalPremium < 0 ? throw new ArgumentOutOfRangeException(nameof(totalPremium)) : totalPremium;
+        IsActive = isActive;
     }
 
     public static Policy Create(string number, Customer customer, Vehicle vehicle, DateTime dateOfIssue,
-        decimal sumInsured, decimal totalPremium)
+        decimal sumInsured, bool isActive = true)
     {
-        return new Policy(number, customer, vehicle, dateOfIssue, sumInsured, totalPremium);
+        return new Policy(number, customer, vehicle, dateOfIssue, sumInsured, isActive);
     }
 
     #endregion

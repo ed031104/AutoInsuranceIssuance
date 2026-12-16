@@ -17,6 +17,9 @@ public class PolicyConfiguration
             .HasColumnName("PolicyId")
             .ValueGeneratedOnAdd();
 
+        builder.HasIndex(x => x.Number)
+            .IsUnique();
+        
         builder.Property(x => x.Number)
             .HasColumnName("PolicyNumber")
             .IsRequired();

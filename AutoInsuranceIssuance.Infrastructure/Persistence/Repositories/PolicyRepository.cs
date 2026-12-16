@@ -8,28 +8,83 @@ namespace AutoInsuranceIssuance.Infrastructure.Persistence.Repositories;
 public class PolicyRepository(IDbContextFactory<AutoInsuranceIssuanceDbContext> dbContextFactory)
     : IPolicyRepository
 {
-    public Task<Policy> GetPolicy(string policyNumber, CancellationToken cancellationToken = default)
+    public async Task<Policy> GetPolicy(string policyNumber, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+        return await context.Policies
+            .Include(p => p.Customer)
+            .Include(p => p.Vehicle)
+            .Include(p => p.Coverages)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.Number == policyNumber, cancellationToken);
     }
 
-    public Task<Policy> GetPolicy(int policyNumber, CancellationToken cancellationToken = default)
+    public async Task<Policy> GetPolicy(int policyNumber, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+        return await context.Policies
+            .Include(p => p.Customer)
+            .Include(p => p.Vehicle)
+            .Include(p => p.Coverages)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.Id == policyNumber, cancellationToken);
     }
 
-    public Task<IEnumerable<Policy>> GetPolicies(CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<Policy>> GetPolicies(CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+        return await context.Policies
+            .Include(p => p.Customer)
+            .Include(p => p.Vehicle)
+            .Include(p => p.Coverages)
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
     }
 
-    public Task<Policy> CreatePolicy(Policy policy, CancellationToken cancellationToken = default)
+    public async Task<Policy> CreatePolicy(Policy policy, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+        context.Policies.Add(policy);
+        await context.SaveChangesAsync(cancellationToken);
+        return policy;
     }
 
-    public Task<Policy> UpdatePolicy(Policy policy, CancellationToken cancellationToken = default)
+    public async Task<Policy> UpdatePolicy(Policy policy, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+        context.Policies.Update(policy);
+        await context.SaveChangesAsync(cancellationToken);
+        return policy;
+    }
+
+    public async Task<Policy> CancelPolicy(int id, CancellationToken cancellationToken = default)
+    {
+        await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+        var policy = await context.Policies.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+        if (policy == null)
+        {
+            throw new InvalidOperationException("Policy not found.");
+        }
+        policy.Cancel();
+        context.Policies.Update(policy);
+        await context.SaveChangesAsync(cancellationToken);
+        return policy;
+    }
+
+    public async Task<string> GeneratePolicyNumberAsync(CancellationToken cancellationToken = default)
+    {
+        await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+        var connection = context.Database.GetDbConnection();
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT NEXT VALUE FOR PolicyNumberSequence";
+
+        if (connection.State != System.Data.ConnectionState.Open)
+        {
+            await connection.OpenAsync(cancellationToken);
+        }
+
+        var nextValue = Convert.ToInt32(await command.ExecuteScalarAsync(cancellationToken));
+
+        return $"POL-{DateTime.UtcNow.Year}-{nextValue:D6}";
     }
 }
