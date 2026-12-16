@@ -1,8 +1,9 @@
-using System.Linq.Expressions;
+using AutoInsuranceIssuance.Application.Abstractions.Persistence;
 using AutoInsuranceIssuance.Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
-namespace AutoInsuranceIssuance.Infrastructure.Persistence.Repositories.Implementation;
+namespace AutoInsuranceIssuance.Infrastructure.Persistence.Repositories;
 
 internal sealed class GenericRespository<TEntity>(IDbContextFactory<AutoInsuranceIssuanceDbContext> context)
     : IGenericRespository<TEntity> where TEntity : class

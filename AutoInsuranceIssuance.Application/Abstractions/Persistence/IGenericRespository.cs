@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace AutoInsuranceIssuance.Infrastructure.Persistence.Repositories;
+namespace AutoInsuranceIssuance.Application.Abstractions.Persistence;
 
 public interface IGenericRespository<TEntity> where TEntity : class
 {
