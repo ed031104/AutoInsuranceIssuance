@@ -10,4 +10,9 @@
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.15"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\AutoInsuranceIssuance.Application\AutoInsuranceIssuance.Application.csproj" />
+      <ProjectReference Include="..\AutoInsuranceIssuance.Infrastructure\AutoInsuranceIssuance.Infrastructure.csproj" />
+    </ItemGroup>
+
 </Project>
