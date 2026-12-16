@@ -20,27 +20,27 @@ public class PolicyConfiguration
         builder.Property(x => x.Number)
             .HasColumnName("PolicyNumber")
             .IsRequired();
-        
+
         builder.Property(x => x.DateOfIssue)
             .HasColumnType("datetime")
             .HasColumnName("PolicyDateOfIssue")
             .IsRequired();
-        
+
         builder.Property(x => x.SumInsured)
             .HasColumnType("decimal(18,2)")
             .HasColumnName("PolicySumInsured")
             .IsRequired();
-        
+
         builder.Property(x => x.TotalPremium)
             .HasColumnType("decimal(18,2)")
             .HasColumnName("PolicyTotalPremium")
             .IsRequired();
-        
+
         builder.HasOne(p => p.Customer)
             .WithMany(c => c.Policies)
-            .HasForeignKey(p => p.CustomerId )
+            .HasForeignKey(p => p.CustomerId)
             .OnDelete(DeleteBehavior.Restrict);
-        
+
         builder.HasOne(p => p.Vehicle)
             .WithMany(v => v.Policies)
             .HasForeignKey(p => p.VehicleId)
@@ -49,6 +49,5 @@ public class PolicyConfiguration
         builder.HasMany(p => p.Coverages)
             .WithMany(c => c.Policies)
             .UsingEntity(j => j.ToTable("PolicyCoverages", "dbo"));
-            
     }
 }
