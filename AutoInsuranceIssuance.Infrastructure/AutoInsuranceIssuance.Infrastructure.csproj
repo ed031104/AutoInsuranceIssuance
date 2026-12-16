@@ -19,6 +19,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\AutoInsuranceIssuance.Application\AutoInsuranceIssuance.Application.csproj" />
       <ProjectReference Include="..\AutoInsuranceIssuance.Domain\AutoInsuranceIssuance.Domain.csproj" />
     </ItemGroup>
 

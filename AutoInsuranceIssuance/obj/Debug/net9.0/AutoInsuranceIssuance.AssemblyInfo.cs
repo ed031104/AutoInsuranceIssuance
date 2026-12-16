@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AutoInsuranceIssuance")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ffe3bcae47f76082e51ed90c0771ad0381b46c7f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+888cb31846f86afaa3958752bce6a6fd06ff8742")]
 [assembly: System.Reflection.AssemblyProductAttribute("AutoInsuranceIssuance")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AutoInsuranceIssuance")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
