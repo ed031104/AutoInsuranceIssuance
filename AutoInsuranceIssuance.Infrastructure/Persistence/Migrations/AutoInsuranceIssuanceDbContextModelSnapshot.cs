@@ -86,11 +86,12 @@ namespace AutoInsuranceIssuance.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("AutoInsuranceIssuance.Domain.Entities.Customer", b =>
                 {
-                    b.Property<string>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar")
+                        .HasColumnType("int")
                         .HasColumnName("CustomerId");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -121,7 +122,7 @@ namespace AutoInsuranceIssuance.Infrastructure.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "1",
+                            Id = 1,
                             Email = "john.doe@example.com",
                             Identification = "123456789",
                             IsActive = true,
@@ -138,9 +139,8 @@ namespace AutoInsuranceIssuance.Infrastructure.Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("CustomerId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(30)");
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("DateOfIssue")
                         .HasColumnType("datetime")
@@ -187,6 +187,12 @@ namespace AutoInsuranceIssuance.Infrastructure.Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Brand")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar")
+                        .HasColumnName("VehicleBrand");
+
                     b.Property<decimal>("CommercialValue")
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("VehicleCommercialValue");
@@ -215,33 +221,39 @@ namespace AutoInsuranceIssuance.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Plate")
+                        .IsUnique();
+
                     b.ToTable("Vehicles", "dbo");
 
                     b.HasData(
                         new
                         {
                             Id = -1,
+                            Brand = "Toyota",
                             CommercialValue = 25000m,
                             IsActive = true,
-                            Model = "Toyota Camry",
+                            Model = "Camry",
                             Plate = "0012-120M",
                             Year = "2020"
                         },
                         new
                         {
                             Id = -2,
+                            Brand = "Honda",
                             CommercialValue = 22000m,
                             IsActive = true,
-                            Model = "Honda Accord",
+                            Model = "Accord",
                             Plate = "ABC-5678",
                             Year = "2019"
                         },
                         new
                         {
                             Id = -3,
+                            Brand = "Ford",
                             CommercialValue = 35000m,
                             IsActive = true,
-                            Model = "Ford Mustang",
+                            Model = "Mustang",
                             Plate = "ABC-1234",
                             Year = "2021"
                         });
