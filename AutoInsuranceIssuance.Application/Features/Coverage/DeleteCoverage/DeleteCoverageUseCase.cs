@@ -3,7 +3,9 @@ using AutoInsuranceIssuance.Application.Common;
 
 namespace AutoInsuranceIssuance.Application.Features.Coverage.DeleteCoverage;
 
-public sealed class DeleteCoverageUseCase(IGenericRespository<Domain.Entities.Coverage> coverageRepository)
+public sealed class DeleteCoverageUseCase(
+    IGenericRespository<Domain.Entities.Coverage> coverageRepository,
+    IGenericRespository<Domain.Entities.Policy> policyRepository)
 {
     public async Task<Result> ExecuteAsync(
         int id,
@@ -19,6 +21,18 @@ public sealed class DeleteCoverageUseCase(IGenericRespository<Domain.Entities.Co
                     ErrorCode.CoverageNotFound,
                     $"Coverage with ID '{id}' not found.",
                     Errortype.NotFound
+                ));
+            }
+
+            var relatedPolicy = await policyRepository.GetAsync(
+                p => p.Coverages.Any(c => c.Id == id),
+                cancellationToken);
+            if (relatedPolicy is not null)
+            {
+                return Result.Failure(new Error(
+                    ErrorCode.CoverageHasPolicies,
+                    $"Coverage with ID '{id}' cannot be deleted because it is associated with existing policies.",
+                    Errortype.Conflict
                 ));
             }
 

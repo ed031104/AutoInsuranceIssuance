@@ -3,7 +3,9 @@ using AutoInsuranceIssuance.Application.Common;
 
 namespace AutoInsuranceIssuance.Application.Features.Customer.DeleteCustomer;
 
-public sealed class DeleteCustomerUseCase(IGenericRespository<Domain.Entities.Customer> customerRepository)
+public sealed class DeleteCustomerUseCase(
+    IGenericRespository<Domain.Entities.Customer> customerRepository,
+    IGenericRespository<Domain.Entities.Policy> policyRepository)
 {
     public async Task<Result> ExecuteAsync(
         int id,
@@ -19,6 +21,16 @@ public sealed class DeleteCustomerUseCase(IGenericRespository<Domain.Entities.Cu
                     ErrorCode.CustomerNotFound,
                     $"Customer with ID '{id}' not found.",
                     Errortype.NotFound
+                ));
+            }
+
+            var relatedPolicy = await policyRepository.GetAsync(p => p.CustomerId == id, cancellationToken);
+            if (relatedPolicy is not null)
+            {
+                return Result.Failure(new Error(
+                    ErrorCode.CustomerHasPolicies,
+                    $"Customer with ID '{id}' cannot be deleted because it has associated policies.",
+                    Errortype.Conflict
                 ));
             }
 
