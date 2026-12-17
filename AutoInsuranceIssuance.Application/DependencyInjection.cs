@@ -25,7 +25,7 @@ public static class DependencyInjection
     {
         services.AddScoped<CancelPolicyUseCase>();
         services.AddScoped<GetPolicyUseCase>();
-        services.AddScoped<GetPoliciesResponse>();
+        services.AddScoped<GetPoliciesUseCase>();
         services.AddScoped<PolicyCustomerService>();
         services.AddScoped<PolicyVehicleService>();
         services.AddScoped<PolicyCoverageService>();

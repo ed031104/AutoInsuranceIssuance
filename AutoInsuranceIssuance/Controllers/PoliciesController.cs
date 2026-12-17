@@ -15,7 +15,7 @@ public class PoliciesController(
     CreatePolicyUseCase createPolicyUseCase,
     CancelPolicyUseCase cancelPolicyUseCase,
     GetPolicyUseCase getPolicyUseCase,
-    GetPoliciesResponse getPoliciesUseCase
+    GetPoliciesUseCase getPoliciesUseCase
 ) : ControllerBase
 {
     [HttpPost]
@@ -49,7 +49,7 @@ public class PoliciesController(
 
     [HttpGet]
     [Route("")]
-    [ProducesResponseType(typeof(GetPoliciesResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(GetPoliciesUseCase), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]

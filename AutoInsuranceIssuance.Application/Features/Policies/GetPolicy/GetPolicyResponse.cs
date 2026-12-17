@@ -1,6 +1,7 @@
 namespace AutoInsuranceIssuance.Application.Features.Policies.GetPolicy;
 
 public record GetPolicyResponse(
+    int PolicyId,
     string PolicyNumber,
     string PolicyHolderName,
     string PolicyHolderIdentificationNumber,

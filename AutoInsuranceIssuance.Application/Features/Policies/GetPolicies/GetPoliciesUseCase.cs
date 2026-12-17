@@ -4,7 +4,7 @@ using AutoInsuranceIssuance.Application.Features.Policies.GetPolicy;
 
 namespace AutoInsuranceIssuance.Application.Features.Policies.GetPolicies;
 
-public sealed class GetPoliciesResponse(IPolicyRepository _policyRepository)
+public sealed class GetPoliciesUseCase(IPolicyRepository _policyRepository)
 {
     public async Task<ResultT<IReadOnlyList<GetPolicyResponse>>> ExecuteAsync(CancellationToken cancellationToken)
     {
@@ -25,6 +25,7 @@ public sealed class GetPoliciesResponse(IPolicyRepository _policyRepository)
             foreach (var policy in policies)
             {
                 var response = new GetPolicyResponse(
+                    policy.Id,
                     policy.Number,
                     policy.Customer.Name,
                     policy.Customer.Identification,

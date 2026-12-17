@@ -24,6 +24,7 @@ public sealed class GetPolicyUseCase(IPolicyRepository _policyRepository)
             }
 
             var response = new GetPolicyResponse(
+                policy.Id,
                 policy.Number,
                 policy.Customer.Name,
                 policy.Customer.Identification,
