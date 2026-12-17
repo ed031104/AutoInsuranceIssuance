@@ -38,6 +38,11 @@ public class VehicleConfiguration
             .HasColumnName("VehicleCommercialValue")
             .HasColumnType("decimal(18,2)");
         
+        builder.Property(x => x.IsActive)
+            .HasColumnName("VehicleIsActive")
+            .HasColumnType("bit")
+            .IsRequired();
+
         builder.HasData(
             new Vehicle(
                 "0012-120M", 

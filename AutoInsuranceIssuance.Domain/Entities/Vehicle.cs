@@ -10,6 +10,8 @@ public class Vehicle
 
     [Required] public string Model { get; init; }
 
+    [Required]
+    [MaxLength(4)]
     public string Year { get; init; }
 
     public decimal CommercialValue { get; init; }
