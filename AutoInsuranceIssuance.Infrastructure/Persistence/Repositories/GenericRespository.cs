@@ -36,12 +36,17 @@ internal sealed class GenericRespository<TEntity>(IDbContextFactory<AutoInsuranc
         CancellationToken cancellationToken = default)
     {
         await using var dbContext = await context.CreateDbContextAsync(cancellationToken);
-        return await dbContext.Set<TEntity>().FirstOrDefaultAsync(predicate, cancellationToken);
+        return await dbContext.Set<TEntity>()
+            .AsNoTracking()
+            .FirstOrDefaultAsync(predicate, cancellationToken);
     }
 
     public async Task<IReadOnlyList<TEntity>> GetAll(Expression<Func<TEntity, bool>>? predicate = null, CancellationToken cancellationToken = default)
     {
         await using var dbContext = await context.CreateDbContextAsync(cancellationToken);
-        return await dbContext.Set<TEntity>().Where(predicate).ToListAsync(cancellationToken);
+        return await dbContext.Set<TEntity>()
+            .AsNoTracking()
+            .Where(predicate)
+            .ToListAsync(cancellationToken);
     }
 }
