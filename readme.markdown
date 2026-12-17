@@ -215,10 +215,52 @@ La API expone sus recursos en formato `application/json`. En caso de error, devu
 
 ---
 
+## Pruebas de Endpoints (Swagger y Postman)
+
+### Swagger UI
+
+La API incluye **Swagger / OpenAPI** habilitado automáticamente en los entornos `Development` y `Docker`, permitiendo explorar los esquemas y probar todos los endpoints directamente desde el navegador:
+
+- **Swagger UI (Docker)**: `http://localhost:8080/`
+- **Swagger UI (Manual .NET CLI)**: `http://localhost:5000/` o `https://localhost:7000/`
+- **Especificación OpenAPI JSON**: `/swagger/v1/swagger.json`
+
+### Colección de Postman
+
+Puedes descargar e importar la colección de Postman directamente desde el repositorio:
+
+- **[AutoInsuranceIssuance.postman_collection.json](Docs/Postman/AutoInsuranceIssuance.postman_collection.json)**
+
+Una vez importada en Postman, configura la variable `{{baseUrl}}` según tu entorno de ejecución (por ejemplo, `http://localhost:8080` en Docker o `http://localhost:5000` en ejecución manual).
+
+#### Métodos incluidos en la colección
+
+| Recurso      | Método   | Ruta                       | Descripción                        |
+| :----------- | :------- | :------------------------- | :--------------------------------- |
+| **Coverage** | `GET`    | `/api/Coverage`            | Lista todas las coberturas         |
+| **Coverage** | `GET`    | `/api/Coverage/:id`        | Obtiene una cobertura por su ID    |
+| **Coverage** | `POST`   | `/api/Coverage`            | Crea una nueva cobertura           |
+| **Coverage** | `DELETE` | `/api/Coverage/:id`        | Elimina una cobertura por su ID    |
+| **Customer** | `GET`    | `/api/Customer`            | Lista todos los clientes           |
+| **Customer** | `GET`    | `/api/Customer/:id`        | Obtiene un cliente por su ID       |
+| **Customer** | `POST`   | `/api/Customer`            | Crea un nuevo cliente              |
+| **Customer** | `DELETE` | `/api/Customer/:id`        | Elimina un cliente por su ID       |
+| **Policies** | `POST`   | `/api/Policies/issue`      | Emite una nueva póliza             |
+| **Policies** | `GET`    | `/api/Policies`            | Lista todas las pólizas            |
+| **Policies** | `GET`    | `/api/Policies/:id`        | Obtiene una póliza por su ID       |
+| **Policies** | `DELETE` | `/api/Policies/:id`        | Cancela una póliza por su ID       |
+| **Vehicle**  | `GET`    | `/api/Vehicle`             | Lista todos los vehículos          |
+| **Vehicle**  | `GET`    | `/api/Vehicle/:id`         | Obtiene un vehículo por su ID      |
+| **Vehicle**  | `POST`   | `/api/Vehicle`             | Registra un nuevo vehículo         |
+| **Vehicle**  | `DELETE` | `/api/Vehicle/:id`         | Elimina un vehículo por su ID      |
+
+---
+
+
 ## Diagramas (PlantUML)
 
 ### Diagrama de Componentes y Despliegue
-![Diagrama de Componentes y Despliegue](Resource/DiagramComponents.png)
+![Diagrama de Componentes y Despliegue](Docs/Resource/DiagramComponents.png)
 
 ### Diagrama Entidad-Relación (ER)
-![Diagrama de clases](Resource/DiagramClass.png)
+![Diagrama de clases](Docs/Resource/DiagramClass.png)
