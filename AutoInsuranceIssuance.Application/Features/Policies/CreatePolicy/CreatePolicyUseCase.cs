@@ -7,8 +7,8 @@ namespace AutoInsuranceIssuance.Application.Features.Policies.CreatePolicy;
 public sealed class CreatePolicyUseCase(
     IPolicyRepository _repositoryPolicy,
     IGenericRespository<Domain.Entities.Vehicle> _genericRepository,
-    IGenericRespository<Customer> _repositoryCustomer,
-    IGenericRespository<Coverage> _repositoryCoverage
+    IGenericRespository<Domain.Entities.Customer> _repositoryCustomer,
+    IGenericRespository<Domain.Entities.Coverage> _repositoryCoverage
 )
 {
     public async Task<ResultT<CreatePolicyResponse>> ExecuteAsync(CreatePolicyRequest request,
@@ -16,6 +16,15 @@ public sealed class CreatePolicyUseCase(
     {
         try
         {
+            ArgumentNullException.ThrowIfNull(request, nameof(request));
+            ArgumentNullException.ThrowIfNull(request.vehicle, nameof(request));
+            ArgumentNullException.ThrowIfNull(request.vehicle.Plate, nameof(request));
+            ArgumentNullException.ThrowIfNull(request.vehicle.Year, nameof(request));
+            ArgumentNullException.ThrowIfNull(request.vehicle.Model, nameof(request));
+            ArgumentNullException.ThrowIfNull(request.vehicle.CommercialValue, nameof(request));
+            ArgumentNullException.ThrowIfNull(request.customerId, nameof(request));
+            ArgumentNullException.ThrowIfNull(request.coverageIds, nameof(request));
+
             var customer = await _repositoryCustomer.GetAsync(c => c.Id == request.customerId
                 , cancellationToken
             );
@@ -24,7 +33,7 @@ public sealed class CreatePolicyUseCase(
                 return ResultT<CreatePolicyResponse>.Failure(new Error(
                     ErrorCode.CustomerNotFound,
                     $"Customer with ID {request.customerId} not found.",
-                    Errortype.Validation));
+                    Errortype.NotFound));
             }
 
             var vehicle = await _genericRepository.GetAsync(
@@ -45,7 +54,7 @@ public sealed class CreatePolicyUseCase(
                 return ResultT<CreatePolicyResponse>.Failure(new Error(
                     ErrorCode.VehicleNotFound,
                     $"Vehicle with plate {request.vehicle.Plate} not found.",
-                    Errortype.Validation));
+                    Errortype.NotFound));
             }
 
             var coverages = await _repositoryCoverage.GetAll(c =>
@@ -59,7 +68,7 @@ public sealed class CreatePolicyUseCase(
                 return ResultT<CreatePolicyResponse>.Failure(new Error(
                     ErrorCode.CoverageNotFound,
                     $"Coverage with ID [{string.Join(", ", missingCoverageIds)}] not found.",
-                    Errortype.Validation));
+                    Errortype.NotFound));
             }
 
             if (!coverages.Any())
@@ -67,17 +76,17 @@ public sealed class CreatePolicyUseCase(
                 return ResultT<CreatePolicyResponse>.Failure(new Error(
                     ErrorCode.CoverageNotFound,
                     $"Coverage with ID [{string.Join(",", request.coverageIds)}] not found.",
-                    Errortype.Validation));
+                    Errortype.NotFound));
             }
 
             string numberPolicy = await _repositoryPolicy.GeneratePolicyNumberAsync(cancellationToken);
             var existingPolicy = await _repositoryPolicy.GetPolicy(numberPolicy, cancellationToken);
-            if (existingPolicy != null)
+            if (existingPolicy is not null)
             {
                 return ResultT<CreatePolicyResponse>.Failure(new Error(
                     ErrorCode.PolicyDuplicate,
                     $"Policy with number {numberPolicy} already exists.",
-                    Errortype.Validation));
+                    Errortype.Conflict));
             }
 
             var policy = Policy.Create(
@@ -110,6 +119,27 @@ public sealed class CreatePolicyUseCase(
             );
 
             return ResultT<CreatePolicyResponse>.Success(response);
+        }
+        catch (ArgumentNullException ex)
+        {
+            return ResultT<CreatePolicyResponse>.Failure(new Error(
+                ErrorCode.InvalidInput,
+                $"The property '{ex.ParamName}' cannot be null.",
+                Errortype.Validation));
+        }
+        catch (ArgumentOutOfRangeException ex)
+        {
+            return ResultT<CreatePolicyResponse>.Failure(new Error(
+                ErrorCode.InvalidInput,
+                $"The property '{ex.ParamName}' must be greater than zero.",
+                Errortype.Validation));
+        }
+        catch (InvalidOperationException ex)
+        {
+            return ResultT<CreatePolicyResponse>.Failure(new Error(
+                ErrorCode.BusinessRuleViolation,
+                ex.Message,
+                Errortype.BusinessRule));
         }
         catch (Exception e)
         {
