@@ -19,7 +19,7 @@ public class PoliciesController(
 ) : ControllerBase
 {
     [HttpPost]
-    [Route("/issue")]
+    [Route("issue")]
     [ProducesResponseType(typeof(CreatePolicyResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
