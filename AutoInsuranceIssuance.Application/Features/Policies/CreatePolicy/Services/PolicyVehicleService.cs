@@ -11,6 +11,14 @@ public sealed class PolicyVehicleService(
         Vehicle vehicleRequest,
         CancellationToken cancellationToken)
     {
+        if(vehicleRequest.Year.Length != 4 || !int.TryParse(vehicleRequest.Year, out _))
+        {
+            return ResultT<Domain.Entities.Vehicle>.Failure(new Error(
+                ErrorCode.InvalidInput,
+                $"The property 'Year' must be a valid four-digit year.",
+                Errortype.Validation));
+        }
+        
         var vehicle = await repositoryVehicle.GetAsync(
             v => vehicleRequest.Plate.Equals(v.Plate),
             cancellationToken
