@@ -136,24 +136,22 @@ La API expone sus recursos en formato `application/json`. En caso de error, devu
 
 | Recurso      | Método  | Ruta                  | Descripción                                      | Códigos de respuesta             |
 | :----------- | :------- | :-------------------- | :------------------------------------------------ | :-------------------------------- |
-| **Policies** | `POST`   | `/api/policies/issue` | Emite una nueva póliza calculando la prima total | `201`, `400`, `404`, `409`, `422` |
-| **Policies** | `GET`    | `/api/Policies`       | Lista todas las pólizas                          | `200`, `404`, `422`, `500`        |
-| **Policies** | `GET`    | `/api/Policies/{id}`  | Obtiene una póliza por su ID                     | `200`, `404`, `422`, `500`        |
-| **Policies** | `DELETE` | `/api/Policies/{id}`  | Cancela una póliza (`IsActive = false`)          | `200`, `400`, `404`, `422`, `500` |
-| **Customer** | `POST`   | `/api/Customer`       | Crea un nuevo cliente                             | `201`, `400`, `500`               |
-| **Customer** | `GET`    | `/api/Customer`       | Lista todos los clientes                          | `200`, `404`, `500`               |
-| **Customer** | `GET`    | `/api/Customer/{id}`  | Obtiene un cliente por su ID                      | `200`, `400`, `404`, `500`        |
-| **Customer** | `DELETE` | `/api/Customer/{id}`  | Elimina un cliente por su ID                      | `204`, `400`, `404`, `500`        |
-| **Vehicle**  | `POST`   | `/api/Vehicle`        | Registra un nuevo vehículo                       | `201`, `400`, `500`               |
-| **Vehicle**  | `GET`    | `/api/Vehicle`        | Lista todos los vehículos                        | `200`, `404`, `500`               |
-| **Vehicle**  | `GET`    | `/api/Vehicle/{id}`   | Obtiene un vehículo por su ID                    | `200`, `400`, `404`, `500`        |
-| **Vehicle**  | `DELETE` | `/api/Vehicle/{id}`   | Elimina un vehículo por su ID                    | `204`, `400`, `404`, `500`        |
-| **Coverage** | `POST`   | `/api/Coverage`       | Crea una nueva cobertura                          | `201`, `400`, `500`               |
-| **Coverage** | `GET`    | `/api/Coverage`       | Lista todas las coberturas                        | `200`, `404`, `500`               |
-| **Coverage** | `GET`    | `/api/Coverage/{id}`  | Obtiene una cobertura por su ID                   | `200`, `400`, `404`, `500`        |
-| **Coverage** | `DELETE` | `/api/Coverage/{id}`  | Elimina una cobertura por su ID                   | `204`, `400`, `404`, `500`        |
-
-> **Nota**: En `PoliciesController`, el endpoint de emisión usa `[Route("/issue")]`, por lo que su ruta absoluta es `/issue` y no `/api/Policies/issue`.
+| **Policies** | `POST`   | `/api/polizas/emitir` | Emite una nueva póliza calculando la prima total | `201`, `400`, `404`, `409`, `422` |
+| **Policies** | `GET`    | `/api/polizas`        | Lista todas las pólizas                          | `200`, `404`, `422`, `500`        |
+| **Policies** | `GET`    | `/api/polizas/{id}`   | Obtiene una póliza por su ID                     | `200`, `404`, `422`, `500`        |
+| **Policies** | `DELETE` | `/api/polizas/{id}`   | Cancela una póliza (`IsActive = false`)          | `200`, `400`, `404`, `422`, `500` |
+| **Customer** | `POST`   | `/api/clientes`       | Crea un nuevo cliente                             | `201`, `400`, `500`               |
+| **Customer** | `GET`    | `/api/clientes`       | Lista todos los clientes                          | `200`, `404`, `500`               |
+| **Customer** | `GET`    | `/api/clientes/{id}`  | Obtiene un cliente por su ID                      | `200`, `400`, `404`, `500`        |
+| **Customer** | `DELETE` | `/api/clientes/{id}`  | Elimina un cliente por su ID                      | `204`, `400`, `404`, `409`, `500` |
+| **Vehicle**  | `POST`   | `/api/vehiculos`      | Registra un nuevo vehículo                       | `201`, `400`, `500`               |
+| **Vehicle**  | `GET`    | `/api/vehiculos`      | Lista todos los vehículos                        | `200`, `404`, `500`               |
+| **Vehicle**  | `GET`    | `/api/vehiculos/{id}` | Obtiene un vehículo por su ID                    | `200`, `400`, `404`, `500`        |
+| **Vehicle**  | `DELETE` | `/api/vehiculos/{id}` | Elimina un vehículo por su ID                    | `204`, `400`, `404`, `409`, `500` |
+| **Coverage** | `POST`   | `/api/coberturas`     | Crea una nueva cobertura                          | `201`, `400`, `500`               |
+| **Coverage** | `GET`    | `/api/coberturas`     | Lista todas las coberturas                        | `200`, `404`, `500`               |
+| **Coverage** | `GET`    | `/api/coberturas/{id}`| Obtiene una cobertura por su ID                   | `200`, `400`, `404`, `500`        |
+| **Coverage** | `DELETE` | `/api/coberturas/{id}`| Elimina una cobertura por su ID                   | `204`, `400`, `404`, `409`, `500` |
 
 ---
 
@@ -162,16 +160,16 @@ La API expone sus recursos en formato `application/json`. En caso de error, devu
 #### 1. Parámetros de ruta (`Route`)
 
 
-| Endpoint                                                | Parámetro | Ubicación | Tipo  | Obligatorio | Descripción                         |
-| :------------------------------------------------------ | :--------- | :--------- | :---- | :---------- | :----------------------------------- |
-| `GET /api/Policies/{id}`<br>`DELETE /api/Policies/{id}` | `id`       | Path       | `int` | Sí         | Identificador único de la póliza   |
-| `GET /api/Customer/{id}`<br>`DELETE /api/Customer/{id}` | `id`       | Path       | `int` | Sí         | Identificador único del cliente     |
-| `GET /api/Vehicle/{id}`<br>`DELETE /api/Vehicle/{id}`   | `id`       | Path       | `int` | Sí         | Identificador único del vehículo   |
-| `GET /api/Coverage/{id}`<br>`DELETE /api/Coverage/{id}` | `id`       | Path       | `int` | Sí         | Identificador único de la cobertura |
+| Endpoint                                                  | Parámetro | Ubicación | Tipo  | Obligatorio | Descripción                         |
+| :-------------------------------------------------------- | :--------- | :--------- | :---- | :---------- | :----------------------------------- |
+| `GET /api/polizas/{id}`<br>`DELETE /api/polizas/{id}`     | `id`       | Path       | `int` | Sí         | Identificador único de la póliza   |
+| `GET /api/clientes/{id}`<br>`DELETE /api/clientes/{id}`   | `id`       | Path       | `int` | Sí         | Identificador único del cliente     |
+| `GET /api/vehiculos/{id}`<br>`DELETE /api/vehiculos/{id}` | `id`       | Path       | `int` | Sí         | Identificador único del vehículo   |
+| `GET /api/coberturas/{id}`<br>`DELETE /api/coberturas/{id}`| `id`      | Path       | `int` | Sí         | Identificador único de la cobertura |
 
 #### 2. Parámetros de cuerpo (`Body` JSON)
 
-##### `POST /issue` (`CreatePolicyRequest`)
+##### `POST /api/polizas/emitir` (`CreatePolicyRequest`)
 
 
 | Campo                     | Tipo      | Obligatorio | Descripción                                         |
@@ -179,13 +177,14 @@ La API expone sus recursos en formato `application/json`. En caso de error, devu
 | `customerId`              | `int`     | Sí         | ID del cliente existente al que se emite la póliza  |
 | `vehicle`                 | `object`  | Sí         | Datos del vehículo a asegurar (ver subcampos abajo) |
 | `vehicle.plate`           | `string`  | Sí         | Placa del vehículo (máx. 128 caracteres)           |
+| `vehicle.brand`           | `string`  | Sí         | Marca del vehículo (máx. 128 caracteres)           |
 | `vehicle.model`           | `string`  | Sí         | Modelo del vehículo (máx. 128 caracteres)          |
 | `vehicle.year`            | `string`  | Sí         | Año del vehículo (máx. 4 caracteres)              |
 | `vehicle.commercialValue` | `decimal` | Sí         | Valor comercial del vehículo (`>= 0`)               |
 | `coverageIds`             | `int[]`   | Sí         | Lista de IDs de coberturas a incluir en la póliza   |
 | `sumInsured`              | `decimal` | Sí         | Suma asegurada de la póliza (`>= 0`)                |
 
-##### `POST /api/Customer` (`CreateCustomerRequest`)
+##### `POST /api/clientes` (`CreateCustomerRequest`)
 
 
 | Campo            | Tipo     | Obligatorio | Descripción                                           |
@@ -194,17 +193,18 @@ La API expone sus recursos en formato `application/json`. En caso de error, devu
 | `identification` | `string` | Sí         | Documento de identificación (máx. 30 caracteres)     |
 | `email`          | `string` | Sí         | Correo electrónico del cliente (máx. 100 caracteres) |
 
-##### `POST /api/Vehicle` (`CreateVehicleRequest`)
+##### `POST /api/vehiculos` (`CreateVehicleRequest`)
 
 
 | Campo             | Tipo      | Obligatorio | Descripción                                |
 | :---------------- | :-------- | :---------- | :------------------------------------------ |
 | `plate`           | `string`  | Sí         | Placa del vehículo (máx. 128 caracteres)  |
+| `brand`           | `string`  | Sí         | Marca del vehículo (máx. 128 caracteres)  |
 | `model`           | `string`  | Sí         | Modelo del vehículo (máx. 128 caracteres) |
 | `year`            | `string`  | Sí         | Año del vehículo (máx. 4 caracteres)     |
 | `commercialValue` | `decimal` | Sí         | Valor comercial del vehículo (`>= 0`)      |
 
-##### `POST /api/Coverage` (`CreateCoverageRequest`)
+##### `POST /api/coberturas` (`CreateCoverageRequest`)
 
 
 | Campo         | Tipo      | Obligatorio | Descripción                                        |
@@ -237,22 +237,22 @@ Una vez importada en Postman, configura la variable `{{baseUrl}}` según tu ento
 
 | Recurso      | Método   | Ruta                       | Descripción                        |
 | :----------- | :------- | :------------------------- | :--------------------------------- |
-| **Coverage** | `GET`    | `/api/Coverage`            | Lista todas las coberturas         |
-| **Coverage** | `GET`    | `/api/Coverage/:id`        | Obtiene una cobertura por su ID    |
-| **Coverage** | `POST`   | `/api/Coverage`            | Crea una nueva cobertura           |
-| **Coverage** | `DELETE` | `/api/Coverage/:id`        | Elimina una cobertura por su ID    |
-| **Customer** | `GET`    | `/api/Customer`            | Lista todos los clientes           |
-| **Customer** | `GET`    | `/api/Customer/:id`        | Obtiene un cliente por su ID       |
-| **Customer** | `POST`   | `/api/Customer`            | Crea un nuevo cliente              |
-| **Customer** | `DELETE` | `/api/Customer/:id`        | Elimina un cliente por su ID       |
-| **Policies** | `POST`   | `/api/Policies/issue`      | Emite una nueva póliza             |
-| **Policies** | `GET`    | `/api/Policies`            | Lista todas las pólizas            |
-| **Policies** | `GET`    | `/api/Policies/:id`        | Obtiene una póliza por su ID       |
-| **Policies** | `DELETE` | `/api/Policies/:id`        | Cancela una póliza por su ID       |
-| **Vehicle**  | `GET`    | `/api/Vehicle`             | Lista todos los vehículos          |
-| **Vehicle**  | `GET`    | `/api/Vehicle/:id`         | Obtiene un vehículo por su ID      |
-| **Vehicle**  | `POST`   | `/api/Vehicle`             | Registra un nuevo vehículo         |
-| **Vehicle**  | `DELETE` | `/api/Vehicle/:id`         | Elimina un vehículo por su ID      |
+| **Coverage** | `GET`    | `/api/coberturas`          | Lista todas las coberturas         |
+| **Coverage** | `GET`    | `/api/coberturas/:id`      | Obtiene una cobertura por su ID    |
+| **Coverage** | `POST`   | `/api/coberturas`          | Crea una nueva cobertura           |
+| **Coverage** | `DELETE` | `/api/coberturas/:id`      | Elimina una cobertura por su ID    |
+| **Customer** | `GET`    | `/api/clientes`            | Lista todos los clientes           |
+| **Customer** | `GET`    | `/api/clientes/:id`        | Obtiene un cliente por su ID       |
+| **Customer** | `POST`   | `/api/clientes`            | Crea un nuevo cliente              |
+| **Customer** | `DELETE` | `/api/clientes/:id`        | Elimina un cliente por su ID       |
+| **Policies** | `POST`   | `/api/polizas/emitir`      | Emite una nueva póliza             |
+| **Policies** | `GET`    | `/api/polizas`             | Lista todas las pólizas            |
+| **Policies** | `GET`    | `/api/polizas/:id`         | Obtiene una póliza por su ID       |
+| **Policies** | `DELETE` | `/api/polizas/:id`         | Cancela una póliza por su ID       |
+| **Vehicle**  | `GET`    | `/api/vehiculos`           | Lista todos los vehículos          |
+| **Vehicle**  | `GET`    | `/api/vehiculos/:id`       | Obtiene un vehículo por su ID      |
+| **Vehicle**  | `POST`   | `/api/vehiculos`           | Registra un nuevo vehículo         |
+| **Vehicle**  | `DELETE` | `/api/vehiculos/:id`       | Elimina un vehículo por su ID      |
 
 ---
 
