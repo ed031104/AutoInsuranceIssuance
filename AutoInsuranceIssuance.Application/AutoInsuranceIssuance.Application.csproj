@@ -8,8 +8,14 @@
 
     <ItemGroup>
       <Folder Include="Abstractions\Services\" />
-      <Folder Include="Features\Customer\" />
-      <Folder Include="Features\Vehicle\" />
+      <Folder Include="Features\Coverage\CreateCoverage\" />
+      <Folder Include="Features\Coverage\DeleteCoverage\" />
+      <Folder Include="Features\Coverage\GetCoverages\" />
+      <Folder Include="Features\Coverage\GetCoverage\" />
+      <Folder Include="Features\Customer\CreateCustomer\" />
+      <Folder Include="Features\Customer\DeleteCustomer\" />
+      <Folder Include="Features\Customer\GetCustomers\" />
+      <Folder Include="Features\Customer\GetCustomer\" />
     </ItemGroup>
 
     <ItemGroup>
