@@ -15,7 +15,7 @@ public static class ResultExtensions
         var problemDetails = new ProblemDetails
         {
             Status = statusCode,
-            Title = nameof(resultT.Error.Code),
+            Title = Enum.GetName(resultT.Error.Code),
             Detail = resultT.Error.Description
         };
 
