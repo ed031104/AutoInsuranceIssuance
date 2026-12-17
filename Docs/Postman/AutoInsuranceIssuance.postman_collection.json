@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "6b769915-cfb6-4507-a067-6a453deb59ee",
+		"_postman_id": "d2f4cf0e-d60e-4963-bdc0-f791b4232f3b",
 		"name": "AutoInsuranceIssuance",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "33569794"
@@ -10,13 +10,13 @@
 			"name": "api",
 			"item": [
 				{
-					"name": "Coverage",
+					"name": "coberturas",
 					"item": [
 						{
 							"name": "{id}",
 							"item": [
 								{
-									"name": "/api/Coverage/:id",
+									"name": "/api/coberturas/:id",
 									"request": {
 										"method": "GET",
 										"header": [
@@ -26,19 +26,19 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Coverage/:id",
+											"raw": "{{baseUrl}}/api/coberturas/:id",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Coverage",
+												"coberturas",
 												":id"
 											],
 											"variable": [
 												{
 													"key": "id",
-													"value": "8470"
+													"value": "-1"
 												}
 											]
 										}
@@ -55,13 +55,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Coverage/:id",
+													"raw": "{{baseUrl}}/api/coberturas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Coverage",
+														"coberturas",
 														":id"
 													],
 													"variable": [
@@ -94,13 +94,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Coverage/:id",
+													"raw": "{{baseUrl}}/api/coberturas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Coverage",
+														"coberturas",
 														":id"
 													],
 													"variable": [
@@ -133,13 +133,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Coverage/:id",
+													"raw": "{{baseUrl}}/api/coberturas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Coverage",
+														"coberturas",
 														":id"
 													],
 													"variable": [
@@ -172,13 +172,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Coverage/:id",
+													"raw": "{{baseUrl}}/api/coberturas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Coverage",
+														"coberturas",
 														":id"
 													],
 													"variable": [
@@ -203,7 +203,7 @@
 									]
 								},
 								{
-									"name": "/api/Coverage/:id",
+									"name": "/api/coberturas/:id",
 									"request": {
 										"method": "DELETE",
 										"header": [
@@ -213,19 +213,19 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Coverage/:id",
+											"raw": "{{baseUrl}}/api/coberturas/:id",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Coverage",
+												"coberturas",
 												":id"
 											],
 											"variable": [
 												{
 													"key": "id",
-													"value": "8470"
+													"value": "1"
 												}
 											]
 										}
@@ -237,13 +237,13 @@
 												"method": "DELETE",
 												"header": [],
 												"url": {
-													"raw": "{{baseUrl}}/api/Coverage/:id",
+													"raw": "{{baseUrl}}/api/coberturas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Coverage",
+														"coberturas",
 														":id"
 													],
 													"variable": [
@@ -271,13 +271,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Coverage/:id",
+													"raw": "{{baseUrl}}/api/coberturas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Coverage",
+														"coberturas",
 														":id"
 													],
 													"variable": [
@@ -310,13 +310,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Coverage/:id",
+													"raw": "{{baseUrl}}/api/coberturas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Coverage",
+														"coberturas",
 														":id"
 													],
 													"variable": [
@@ -349,13 +349,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Coverage/:id",
+													"raw": "{{baseUrl}}/api/coberturas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Coverage",
+														"coberturas",
 														":id"
 													],
 													"variable": [
@@ -382,7 +382,7 @@
 							]
 						},
 						{
-							"name": "/api/Coverage",
+							"name": "/api/coberturas",
 							"request": {
 								"method": "POST",
 								"header": [
@@ -397,7 +397,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"ammount\": 7839.108045064511\n}",
+									"raw": "{\n  \"name\": \"full cover\",\n  \"description\": \"protege todo\",\n  \"ammount\": 4000\n}",
 									"options": {
 										"raw": {
 											"headerFamily": "json",
@@ -406,13 +406,13 @@
 									}
 								},
 								"url": {
-									"raw": "{{baseUrl}}/api/Coverage",
+									"raw": "{{baseUrl}}/api/coberturas",
 									"host": [
 										"{{baseUrl}}"
 									],
 									"path": [
 										"api",
-										"Coverage"
+										"coberturas"
 									]
 								}
 							},
@@ -442,13 +442,13 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Coverage",
+											"raw": "{{baseUrl}}/api/coberturas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Coverage"
+												"coberturas"
 											]
 										}
 									},
@@ -489,13 +489,13 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Coverage",
+											"raw": "{{baseUrl}}/api/coberturas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Coverage"
+												"coberturas"
 											]
 										}
 									},
@@ -536,13 +536,13 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Coverage",
+											"raw": "{{baseUrl}}/api/coberturas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Coverage"
+												"coberturas"
 											]
 										}
 									},
@@ -561,7 +561,7 @@
 							]
 						},
 						{
-							"name": "/api/Coverage",
+							"name": "/api/coberturas",
 							"request": {
 								"method": "GET",
 								"header": [
@@ -571,13 +571,13 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/api/Coverage",
+									"raw": "{{baseUrl}}/api/coberturas",
 									"host": [
 										"{{baseUrl}}"
 									],
 									"path": [
 										"api",
-										"Coverage"
+										"coberturas"
 									]
 								}
 							},
@@ -593,13 +593,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Coverage",
+											"raw": "{{baseUrl}}/api/coberturas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Coverage"
+												"coberturas"
 											]
 										}
 									},
@@ -626,13 +626,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Coverage",
+											"raw": "{{baseUrl}}/api/coberturas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Coverage"
+												"coberturas"
 											]
 										}
 									},
@@ -659,13 +659,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Coverage",
+											"raw": "{{baseUrl}}/api/coberturas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Coverage"
+												"coberturas"
 											]
 										}
 									},
@@ -686,13 +686,13 @@
 					]
 				},
 				{
-					"name": "Customer",
+					"name": "clientes",
 					"item": [
 						{
 							"name": "{id}",
 							"item": [
 								{
-									"name": "/api/Customer/:id",
+									"name": "/api/clientes/:id",
 									"request": {
 										"method": "GET",
 										"header": [
@@ -702,19 +702,19 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Customer/:id",
+											"raw": "{{baseUrl}}/api/clientes/:id",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Customer",
+												"clientes",
 												":id"
 											],
 											"variable": [
 												{
 													"key": "id",
-													"value": "8470"
+													"value": "2"
 												}
 											]
 										}
@@ -731,13 +731,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Customer/:id",
+													"raw": "{{baseUrl}}/api/clientes/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Customer",
+														"clientes",
 														":id"
 													],
 													"variable": [
@@ -770,13 +770,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Customer/:id",
+													"raw": "{{baseUrl}}/api/clientes/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Customer",
+														"clientes",
 														":id"
 													],
 													"variable": [
@@ -809,13 +809,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Customer/:id",
+													"raw": "{{baseUrl}}/api/clientes/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Customer",
+														"clientes",
 														":id"
 													],
 													"variable": [
@@ -848,13 +848,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Customer/:id",
+													"raw": "{{baseUrl}}/api/clientes/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Customer",
+														"clientes",
 														":id"
 													],
 													"variable": [
@@ -879,7 +879,7 @@
 									]
 								},
 								{
-									"name": "/api/Customer/:id",
+									"name": "/api/clientes/:id",
 									"request": {
 										"method": "DELETE",
 										"header": [
@@ -889,19 +889,19 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Customer/:id",
+											"raw": "{{baseUrl}}/api/clientes/:id",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Customer",
+												"clientes",
 												":id"
 											],
 											"variable": [
 												{
 													"key": "id",
-													"value": "8470"
+													"value": "1"
 												}
 											]
 										}
@@ -913,13 +913,13 @@
 												"method": "DELETE",
 												"header": [],
 												"url": {
-													"raw": "{{baseUrl}}/api/Customer/:id",
+													"raw": "{{baseUrl}}/api/clientes/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Customer",
+														"clientes",
 														":id"
 													],
 													"variable": [
@@ -947,13 +947,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Customer/:id",
+													"raw": "{{baseUrl}}/api/clientes/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Customer",
+														"clientes",
 														":id"
 													],
 													"variable": [
@@ -986,13 +986,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Customer/:id",
+													"raw": "{{baseUrl}}/api/clientes/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Customer",
+														"clientes",
 														":id"
 													],
 													"variable": [
@@ -1025,13 +1025,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Customer/:id",
+													"raw": "{{baseUrl}}/api/clientes/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Customer",
+														"clientes",
 														":id"
 													],
 													"variable": [
@@ -1058,7 +1058,7 @@
 							]
 						},
 						{
-							"name": "/api/Customer",
+							"name": "/api/clientes",
 							"request": {
 								"method": "POST",
 								"header": [
@@ -1073,7 +1073,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"name\": \"string\",\n  \"identification\": \"string\",\n  \"email\": \"string\"\n}",
+									"raw": "{\n  \"name\": \"Edwin Davila\",\n  \"identification\": \"0031-0311-04-1010W\",\n  \"email\": \"edwin.noviembre.0306@gmail.com\"\n}",
 									"options": {
 										"raw": {
 											"headerFamily": "json",
@@ -1082,13 +1082,13 @@
 									}
 								},
 								"url": {
-									"raw": "{{baseUrl}}/api/Customer",
+									"raw": "{{baseUrl}}/api/clientes",
 									"host": [
 										"{{baseUrl}}"
 									],
 									"path": [
 										"api",
-										"Customer"
+										"clientes"
 									]
 								}
 							},
@@ -1118,13 +1118,13 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Customer",
+											"raw": "{{baseUrl}}/api/clientes",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Customer"
+												"clientes"
 											]
 										}
 									},
@@ -1165,13 +1165,13 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Customer",
+											"raw": "{{baseUrl}}/api/clientes",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Customer"
+												"clientes"
 											]
 										}
 									},
@@ -1212,13 +1212,13 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Customer",
+											"raw": "{{baseUrl}}/api/clientes",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Customer"
+												"clientes"
 											]
 										}
 									},
@@ -1237,7 +1237,7 @@
 							]
 						},
 						{
-							"name": "/api/Customer",
+							"name": "/api/clientes",
 							"request": {
 								"method": "GET",
 								"header": [
@@ -1247,13 +1247,13 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/api/Customer",
+									"raw": "{{baseUrl}}/api/clientes",
 									"host": [
 										"{{baseUrl}}"
 									],
 									"path": [
 										"api",
-										"Customer"
+										"clientes"
 									]
 								}
 							},
@@ -1269,13 +1269,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Customer",
+											"raw": "{{baseUrl}}/api/clientes",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Customer"
+												"clientes"
 											]
 										}
 									},
@@ -1302,13 +1302,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Customer",
+											"raw": "{{baseUrl}}/api/clientes",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Customer"
+												"clientes"
 											]
 										}
 									},
@@ -1335,13 +1335,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Customer",
+											"raw": "{{baseUrl}}/api/clientes",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Customer"
+												"clientes"
 											]
 										}
 									},
@@ -1362,13 +1362,13 @@
 					]
 				},
 				{
-					"name": "Policies",
+					"name": "polizas",
 					"item": [
 						{
-							"name": "issue",
+							"name": "emitir",
 							"item": [
 								{
-									"name": "/api/Policies/issue",
+									"name": "/api/polizas/emitir",
 									"request": {
 										"method": "POST",
 										"header": [
@@ -1383,7 +1383,7 @@
 										],
 										"body": {
 											"mode": "raw",
-											"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
+											"raw": "{\n  \"customerId\": 1,\n  \"vehicle\": {\n    \"plate\": \"001-03-04\",\n    \"brand\": \"Toyota\",\n    \"model\": \"Corolla\",\n    \"year\": \"2024\",\n    \"commercialValue\": 250000\n  },\n  \"coverageIds\": [\n    -1,-2\n  ],\n  \"sumInsured\": 2000\n}",
 											"options": {
 												"raw": {
 													"headerFamily": "json",
@@ -1392,14 +1392,14 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Policies/issue",
+											"raw": "{{baseUrl}}/api/polizas/emitir",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Policies",
-												"issue"
+												"polizas",
+												"emitir"
 											]
 										}
 									},
@@ -1420,7 +1420,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
+													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"brand\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -1429,14 +1429,14 @@
 													}
 												},
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/issue",
+													"raw": "{{baseUrl}}/api/polizas/emitir",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
-														"issue"
+														"polizas",
+														"emitir"
 													]
 												}
 											},
@@ -1468,7 +1468,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
+													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"brand\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -1477,14 +1477,14 @@
 													}
 												},
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/issue",
+													"raw": "{{baseUrl}}/api/polizas/emitir",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
-														"issue"
+														"polizas",
+														"emitir"
 													]
 												}
 											},
@@ -1516,7 +1516,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
+													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"brand\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -1525,14 +1525,14 @@
 													}
 												},
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/issue",
+													"raw": "{{baseUrl}}/api/polizas/emitir",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
-														"issue"
+														"polizas",
+														"emitir"
 													]
 												}
 											},
@@ -1564,7 +1564,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
+													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"brand\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -1573,14 +1573,14 @@
 													}
 												},
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/issue",
+													"raw": "{{baseUrl}}/api/polizas/emitir",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
-														"issue"
+														"polizas",
+														"emitir"
 													]
 												}
 											},
@@ -1612,7 +1612,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
+													"raw": "{\n  \"customerId\": 5078,\n  \"vehicle\": {\n    \"plate\": \"string\",\n    \"brand\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 2040.8806149261482\n  },\n  \"coverageIds\": [\n    2469,\n    2579\n  ],\n  \"sumInsured\": 8164.863210738386\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -1621,14 +1621,14 @@
 													}
 												},
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/issue",
+													"raw": "{{baseUrl}}/api/polizas/emitir",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
-														"issue"
+														"polizas",
+														"emitir"
 													]
 												}
 											},
@@ -1652,7 +1652,7 @@
 							"name": "{id}",
 							"item": [
 								{
-									"name": "/api/Policies/:id",
+									"name": "/api/polizas/:id",
 									"request": {
 										"method": "GET",
 										"header": [
@@ -1662,19 +1662,19 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Policies/:id",
+											"raw": "{{baseUrl}}/api/polizas/:id",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Policies",
+												"polizas",
 												":id"
 											],
 											"variable": [
 												{
 													"key": "id",
-													"value": "8470"
+													"value": "1"
 												}
 											]
 										}
@@ -1691,13 +1691,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/:id",
+													"raw": "{{baseUrl}}/api/polizas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
+														"polizas",
 														":id"
 													],
 													"variable": [
@@ -1717,7 +1717,7 @@
 												}
 											],
 											"cookie": [],
-											"body": "{\n  \"policyNumber\": \"string\",\n  \"policyHolderName\": \"string\",\n  \"policyHolderIdentificationNumber\": \"string\",\n  \"startDate\": \"2002-06-19T07:25:25.983Z\",\n  \"details\": {\n    \"premiumAmount\": 7099.658195874574,\n    \"sumInsured\": 9180.72706698949,\n    \"isActive\": false,\n    \"vehicle\": {\n      \"model\": \"string\",\n      \"year\": \"string\",\n      \"plate\": \"string\",\n      \"commercialValue\": 1677.7372717365413\n    },\n    \"coverages\": [\n      {\n        \"id\": 4627,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"ammount\": 6800.222443960189\n      },\n      {\n        \"id\": 9426,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"ammount\": 2213.574704068968\n      }\n    ]\n  }\n}"
+											"body": "{\n  \"policyNumber\": \"string\",\n  \"policyHolderName\": \"string\",\n  \"policyHolderIdentificationNumber\": \"string\",\n  \"startDate\": \"2002-06-19T07:25:25.983Z\",\n  \"details\": {\n    \"premiumAmount\": 7099.658195874574,\n    \"sumInsured\": 9180.72706698949,\n    \"isActive\": false,\n    \"vehicle\": {\n      \"brand\": \"string\",\n      \"model\": \"string\",\n      \"year\": \"string\",\n      \"plate\": \"string\",\n      \"commercialValue\": 1677.7372717365413\n    },\n    \"coverages\": [\n      {\n        \"id\": 4627,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"ammount\": 6800.222443960189\n      },\n      {\n        \"id\": 9426,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"ammount\": 2213.574704068968\n      }\n    ]\n  }\n}"
 										},
 										{
 											"name": "Not Found",
@@ -1730,13 +1730,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/:id",
+													"raw": "{{baseUrl}}/api/polizas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
+														"polizas",
 														":id"
 													],
 													"variable": [
@@ -1769,13 +1769,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/:id",
+													"raw": "{{baseUrl}}/api/polizas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
+														"polizas",
 														":id"
 													],
 													"variable": [
@@ -1808,13 +1808,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/:id",
+													"raw": "{{baseUrl}}/api/polizas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
+														"polizas",
 														":id"
 													],
 													"variable": [
@@ -1839,7 +1839,7 @@
 									]
 								},
 								{
-									"name": "/api/Policies/:id",
+									"name": "/api/polizas/:id",
 									"request": {
 										"method": "DELETE",
 										"header": [
@@ -1849,19 +1849,19 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Policies/:id",
+											"raw": "{{baseUrl}}/api/polizas/:id",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Policies",
+												"polizas",
 												":id"
 											],
 											"variable": [
 												{
 													"key": "id",
-													"value": "8470"
+													"value": "1"
 												}
 											]
 										}
@@ -1873,13 +1873,13 @@
 												"method": "DELETE",
 												"header": [],
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/:id",
+													"raw": "{{baseUrl}}/api/polizas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
+														"polizas",
 														":id"
 													],
 													"variable": [
@@ -1907,13 +1907,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/:id",
+													"raw": "{{baseUrl}}/api/polizas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
+														"polizas",
 														":id"
 													],
 													"variable": [
@@ -1946,13 +1946,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/:id",
+													"raw": "{{baseUrl}}/api/polizas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
+														"polizas",
 														":id"
 													],
 													"variable": [
@@ -1985,13 +1985,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/:id",
+													"raw": "{{baseUrl}}/api/polizas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
+														"polizas",
 														":id"
 													],
 													"variable": [
@@ -2024,13 +2024,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Policies/:id",
+													"raw": "{{baseUrl}}/api/polizas/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Policies",
+														"polizas",
 														":id"
 													],
 													"variable": [
@@ -2057,7 +2057,7 @@
 							]
 						},
 						{
-							"name": "/api/Policies",
+							"name": "/api/polizas",
 							"request": {
 								"method": "GET",
 								"header": [
@@ -2067,13 +2067,13 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/api/Policies",
+									"raw": "{{baseUrl}}/api/polizas",
 									"host": [
 										"{{baseUrl}}"
 									],
 									"path": [
 										"api",
-										"Policies"
+										"polizas"
 									]
 								}
 							},
@@ -2089,13 +2089,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Policies",
+											"raw": "{{baseUrl}}/api/polizas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Policies"
+												"polizas"
 											]
 										}
 									},
@@ -2122,13 +2122,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Policies",
+											"raw": "{{baseUrl}}/api/polizas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Policies"
+												"polizas"
 											]
 										}
 									},
@@ -2155,13 +2155,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Policies",
+											"raw": "{{baseUrl}}/api/polizas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Policies"
+												"polizas"
 											]
 										}
 									},
@@ -2188,13 +2188,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Policies",
+											"raw": "{{baseUrl}}/api/polizas",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Policies"
+												"polizas"
 											]
 										}
 									},
@@ -2215,13 +2215,13 @@
 					]
 				},
 				{
-					"name": "Vehicle",
+					"name": "vehiculos",
 					"item": [
 						{
 							"name": "{id}",
 							"item": [
 								{
-									"name": "/api/Vehicle/:id",
+									"name": "/api/vehiculos/:id",
 									"request": {
 										"method": "GET",
 										"header": [
@@ -2231,19 +2231,19 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Vehicle/:id",
+											"raw": "{{baseUrl}}/api/vehiculos/:id",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Vehicle",
+												"vehiculos",
 												":id"
 											],
 											"variable": [
 												{
 													"key": "id",
-													"value": "8470"
+													"value": "2004"
 												}
 											]
 										}
@@ -2260,13 +2260,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Vehicle/:id",
+													"raw": "{{baseUrl}}/api/vehiculos/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Vehicle",
+														"vehiculos",
 														":id"
 													],
 													"variable": [
@@ -2286,7 +2286,7 @@
 												}
 											],
 											"cookie": [],
-											"body": "{\n  \"id\": 6394,\n  \"plate\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 2176.907688669456\n}"
+											"body": "{\n  \"id\": 6394,\n  \"plate\": \"string\",\n  \"brand\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 2176.907688669456\n}"
 										},
 										{
 											"name": "Bad Request",
@@ -2299,13 +2299,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Vehicle/:id",
+													"raw": "{{baseUrl}}/api/vehiculos/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Vehicle",
+														"vehiculos",
 														":id"
 													],
 													"variable": [
@@ -2338,13 +2338,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Vehicle/:id",
+													"raw": "{{baseUrl}}/api/vehiculos/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Vehicle",
+														"vehiculos",
 														":id"
 													],
 													"variable": [
@@ -2377,13 +2377,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Vehicle/:id",
+													"raw": "{{baseUrl}}/api/vehiculos/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Vehicle",
+														"vehiculos",
 														":id"
 													],
 													"variable": [
@@ -2408,7 +2408,7 @@
 									]
 								},
 								{
-									"name": "/api/Vehicle/:id",
+									"name": "/api/vehiculos/:id",
 									"request": {
 										"method": "DELETE",
 										"header": [
@@ -2418,19 +2418,19 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Vehicle/:id",
+											"raw": "{{baseUrl}}/api/vehiculos/:id",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Vehicle",
+												"vehiculos",
 												":id"
 											],
 											"variable": [
 												{
 													"key": "id",
-													"value": "1003"
+													"value": "2003"
 												}
 											]
 										}
@@ -2442,13 +2442,13 @@
 												"method": "DELETE",
 												"header": [],
 												"url": {
-													"raw": "{{baseUrl}}/api/Vehicle/:id",
+													"raw": "{{baseUrl}}/api/vehiculos/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Vehicle",
+														"vehiculos",
 														":id"
 													],
 													"variable": [
@@ -2476,13 +2476,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Vehicle/:id",
+													"raw": "{{baseUrl}}/api/vehiculos/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Vehicle",
+														"vehiculos",
 														":id"
 													],
 													"variable": [
@@ -2515,13 +2515,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Vehicle/:id",
+													"raw": "{{baseUrl}}/api/vehiculos/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Vehicle",
+														"vehiculos",
 														":id"
 													],
 													"variable": [
@@ -2554,13 +2554,13 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/api/Vehicle/:id",
+													"raw": "{{baseUrl}}/api/vehiculos/:id",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"api",
-														"Vehicle",
+														"vehiculos",
 														":id"
 													],
 													"variable": [
@@ -2587,7 +2587,7 @@
 							]
 						},
 						{
-							"name": "/api/Vehicle",
+							"name": "/api/vehiculos",
 							"request": {
 								"method": "POST",
 								"header": [
@@ -2602,7 +2602,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"plate\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 7885.500858658287\n}",
+									"raw": "{\n  \"plate\": \"001-035L\",\n  \"brand\": \"Suzuki\",\n  \"model\": \"Baleno\",\n  \"year\": \"2026\",\n  \"commercialValue\": 300000\n}",
 									"options": {
 										"raw": {
 											"headerFamily": "json",
@@ -2611,13 +2611,13 @@
 									}
 								},
 								"url": {
-									"raw": "{{baseUrl}}/api/Vehicle",
+									"raw": "{{baseUrl}}/api/vehiculos",
 									"host": [
 										"{{baseUrl}}"
 									],
 									"path": [
 										"api",
-										"Vehicle"
+										"vehiculos"
 									]
 								}
 							},
@@ -2638,7 +2638,7 @@
 										],
 										"body": {
 											"mode": "raw",
-											"raw": "{\n  \"plate\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 7885.500858658287\n}",
+											"raw": "{\n  \"plate\": \"string\",\n  \"brand\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 7885.500858658287\n}",
 											"options": {
 												"raw": {
 													"headerFamily": "json",
@@ -2647,13 +2647,13 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Vehicle",
+											"raw": "{{baseUrl}}/api/vehiculos",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Vehicle"
+												"vehiculos"
 											]
 										}
 									},
@@ -2667,7 +2667,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "{\n  \"id\": 6394,\n  \"plate\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 2176.907688669456\n}"
+									"body": "{\n  \"id\": 6394,\n  \"plate\": \"string\",\n  \"brand\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 2176.907688669456\n}"
 								},
 								{
 									"name": "Bad Request",
@@ -2685,7 +2685,7 @@
 										],
 										"body": {
 											"mode": "raw",
-											"raw": "{\n  \"plate\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 7885.500858658287\n}",
+											"raw": "{\n  \"plate\": \"string\",\n  \"brand\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 7885.500858658287\n}",
 											"options": {
 												"raw": {
 													"headerFamily": "json",
@@ -2694,13 +2694,13 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Vehicle",
+											"raw": "{{baseUrl}}/api/vehiculos",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Vehicle"
+												"vehiculos"
 											]
 										}
 									},
@@ -2732,7 +2732,7 @@
 										],
 										"body": {
 											"mode": "raw",
-											"raw": "{\n  \"plate\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 7885.500858658287\n}",
+											"raw": "{\n  \"plate\": \"string\",\n  \"brand\": \"string\",\n  \"model\": \"string\",\n  \"year\": \"string\",\n  \"commercialValue\": 7885.500858658287\n}",
 											"options": {
 												"raw": {
 													"headerFamily": "json",
@@ -2741,13 +2741,13 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/api/Vehicle",
+											"raw": "{{baseUrl}}/api/vehiculos",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Vehicle"
+												"vehiculos"
 											]
 										}
 									},
@@ -2766,7 +2766,7 @@
 							]
 						},
 						{
-							"name": "/api/Vehicle",
+							"name": "/api/vehiculos",
 							"request": {
 								"method": "GET",
 								"header": [
@@ -2776,13 +2776,13 @@
 									}
 								],
 								"url": {
-									"raw": "{{baseUrl}}/api/Vehicle",
+									"raw": "{{baseUrl}}/api/vehiculos",
 									"host": [
 										"{{baseUrl}}"
 									],
 									"path": [
 										"api",
-										"Vehicle"
+										"vehiculos"
 									]
 								}
 							},
@@ -2798,13 +2798,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Vehicle",
+											"raw": "{{baseUrl}}/api/vehiculos",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Vehicle"
+												"vehiculos"
 											]
 										}
 									},
@@ -2818,7 +2818,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "[\n  {\n    \"id\": 5903,\n    \"plate\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 5958.309552518506\n  },\n  {\n    \"id\": 1296,\n    \"plate\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 625.6326541027013\n  }\n]"
+									"body": "[\n  {\n    \"id\": 5903,\n    \"plate\": \"string\",\n    \"brand\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 5958.309552518506\n  },\n  {\n    \"id\": 1296,\n    \"plate\": \"string\",\n    \"brand\": \"string\",\n    \"model\": \"string\",\n    \"year\": \"string\",\n    \"commercialValue\": 625.6326541027013\n  }\n]"
 								},
 								{
 									"name": "Not Found",
@@ -2831,13 +2831,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Vehicle",
+											"raw": "{{baseUrl}}/api/vehiculos",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Vehicle"
+												"vehiculos"
 											]
 										}
 									},
@@ -2864,13 +2864,13 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/api/Vehicle",
+											"raw": "{{baseUrl}}/api/vehiculos",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"api",
-												"Vehicle"
+												"vehiculos"
 											]
 										}
 									},
