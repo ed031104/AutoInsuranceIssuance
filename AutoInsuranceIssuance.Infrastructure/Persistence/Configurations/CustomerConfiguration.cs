@@ -15,8 +15,7 @@ public class CustomerConfiguration
         
         builder.Property(x => x.Id)
             .HasColumnName("CustomerId")
-            .HasColumnType("nvarchar")
-            .HasMaxLength(30)
+            .HasColumnType("int")
             .ValueGeneratedOnAdd();
         
         builder.Property(x => x.Name)

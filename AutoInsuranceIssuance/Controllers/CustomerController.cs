@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace AutoInsuranceIssuance.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/clientes")]
 [Produces("application/json")]
 public class CustomerController(
     CreateCustomerUseCase createCustomerUseCase,
