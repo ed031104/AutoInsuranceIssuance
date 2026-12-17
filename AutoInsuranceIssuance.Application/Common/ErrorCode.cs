@@ -8,12 +8,15 @@ public enum ErrorCode
     CustomerNotFound,
     CustomerAlreadyExists,
     DuplicateCustomer,
+    CustomerHasPolicies,
     
     VehicleNotFound,
     DuplicateVehicle,
+    VehicleHasPolicies,
     
     CoverageNotFound,
     DucplicateCoverage,
+    CoverageHasPolicies,
     
     PolicyNotFound,
     PolicyDuplicate,
