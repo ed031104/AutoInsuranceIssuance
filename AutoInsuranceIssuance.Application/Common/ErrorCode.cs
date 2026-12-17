@@ -3,14 +3,23 @@ namespace AutoInsuranceIssuance.Application.Common;
 public enum ErrorCode
 {
     None,
+    BusinessRuleViolation,
+    
     CustomerNotFound,
+    CustomerAlreadyExists,
+    DuplicateCustomer,
+    
     VehicleNotFound,
+    DuplicateVehicle,
+    
     CoverageNotFound,
+    DucplicateCoverage,
     
     PolicyNotFound,
     PolicyDuplicate,
-    PolicyEmptyCoverages,
     PolicyCreationFailed,
     InternalServerError,
-    InvalidPolicyId
+    InvalidPolicyId,
+    InvalidInput,
+    PolicyEmptyCoverages
 }
