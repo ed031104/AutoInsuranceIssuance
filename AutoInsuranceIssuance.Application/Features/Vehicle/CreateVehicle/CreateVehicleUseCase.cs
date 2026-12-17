@@ -13,8 +13,16 @@ public sealed class CreateVehicleUseCase(IGenericRespository<Domain.Entities.Veh
             ArgumentNullException.ThrowIfNull(request.Model, nameof(request));
             ArgumentNullException.ThrowIfNull(request.Year, nameof(request));
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(request.CommercialValue, nameof(request));
-            
-            var existingVehicle = await vehicleRepository.GetAsync(v => v.Plate == request.Plate);
+            if(request.Year.Length != 4 || !int.TryParse(request.Year, out _))
+            {
+                return ResultT<CreateVehicleResponse>.Failure(new Error(
+                    ErrorCode.InvalidInput,
+                    $"The property 'Year' must be a valid four-digit year.",
+                    Errortype.Validation
+                ));
+            }
+
+            var existingVehicle = await vehicleRepository.GetAsync(v => request.Plate.Equals((v.Plate)));
             if (existingVehicle is not null)
             {
                 return ResultT<CreateVehicleResponse>.Failure(new Error(
@@ -23,8 +31,8 @@ public sealed class CreateVehicleUseCase(IGenericRespository<Domain.Entities.Veh
                     Errortype.Conflict
                 ));
             }
-            
-            if(request.Year.Length > 4)
+
+            if (request.Year.Length > 4)
             {
                 return ResultT<CreateVehicleResponse>.Failure(new Error(
                     ErrorCode.InvalidInput,
