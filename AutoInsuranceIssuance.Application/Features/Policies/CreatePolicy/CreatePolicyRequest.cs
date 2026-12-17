@@ -11,6 +11,7 @@ public record CreatePolicyRequest
 public record Vehicle
 (
     string Plate,
+    string Brand,
     string Model,
     string Year,
     decimal CommercialValue

@@ -87,6 +87,7 @@ public sealed class CreatePolicyUseCase(
         ArgumentNullException.ThrowIfNull(request, nameof(request));
         ArgumentNullException.ThrowIfNull(request.vehicle, nameof(request));
         ArgumentNullException.ThrowIfNull(request.vehicle.Plate, nameof(request));
+        ArgumentNullException.ThrowIfNull(request.vehicle.Brand, nameof(request));
         ArgumentNullException.ThrowIfNull(request.vehicle.Year, nameof(request));
         ArgumentNullException.ThrowIfNull(request.vehicle.Model, nameof(request));
         ArgumentNullException.ThrowIfNull(request.vehicle.CommercialValue, nameof(request));

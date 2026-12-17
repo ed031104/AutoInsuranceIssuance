@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace AutoInsuranceIssuance.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/polizas")]
 [Produces("application/json")]
 public class PoliciesController(
     CreatePolicyUseCase createPolicyUseCase,
@@ -19,7 +19,7 @@ public class PoliciesController(
 ) : ControllerBase
 {
     [HttpPost]
-    [Route("issue")]
+    [Route("emitir")]
     [ProducesResponseType(typeof(CreatePolicyResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]

@@ -33,6 +33,7 @@ public sealed class GetPolicyUseCase(IPolicyRepository _policyRepository)
                     policy.SumInsured,
                     policy.IsActive,
                     new VehicleResponse(
+                        policy.Vehicle.Brand,
                         policy.Vehicle.Model,
                         policy.Vehicle.Year,
                         policy.Vehicle.Plate,

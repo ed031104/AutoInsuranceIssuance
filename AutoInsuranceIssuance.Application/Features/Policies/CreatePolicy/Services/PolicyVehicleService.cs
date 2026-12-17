@@ -25,6 +25,7 @@ public sealed class PolicyVehicleService(
         ) ?? await repositoryVehicle.CreateAsync(
             new Domain.Entities.Vehicle(
                 vehicleRequest.Plate,
+                vehicleRequest.Brand,
                 vehicleRequest.Model,
                 vehicleRequest.Year,
                 vehicleRequest.CommercialValue,

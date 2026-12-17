@@ -24,6 +24,7 @@ public record CoverageResponse(
 );
 
 public record VehicleResponse(
+    string Brand,
     string Model,
     string Year,
     string Plate,
