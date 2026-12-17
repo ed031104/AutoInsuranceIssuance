@@ -106,9 +106,9 @@ orleans.codegen.cs
 PublishScripts/
 
 # Local Secrets & Environment files
-appsettings.Development.json
+#appsettings.Development.json
 appsettings.Local.json
-.env
+#.env
 *.local
 
 # SQLite / Local databases (si usas bases de datos locales de prueba)
