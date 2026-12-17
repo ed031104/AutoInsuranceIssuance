@@ -24,6 +24,7 @@ public class GetVehicles(IGenericRespository<Domain.Entities.Vehicle> _vehicleRe
             var vehicleResponses = vehicles.Select(vehicle => new GetVehicleResponse(
                 vehicle.Id,
                 vehicle.Plate,
+                vehicle.Brand,
                 vehicle.Model,
                 vehicle.Year,
                 vehicle.CommercialValue

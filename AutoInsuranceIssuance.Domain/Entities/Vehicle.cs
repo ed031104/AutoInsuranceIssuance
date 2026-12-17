@@ -8,6 +8,8 @@ public class Vehicle
 
     [Required] public string Plate { get; init; }
 
+    [Required] public string Brand { get; init; }
+
     [Required] public string Model { get; init; }
 
     [Required]
@@ -24,7 +26,7 @@ public class Vehicle
     {
     }
 
-    public Vehicle(string plate, string model, string year, decimal commercialValue, bool isActive = true,
+    public Vehicle(string plate, string brand, string model, string year, decimal commercialValue, bool isActive = true,
         int? id = null)
     {
         if (id is not null)
@@ -33,6 +35,7 @@ public class Vehicle
         }
 
         Plate = plate;
+        Brand = brand;
         Model = model;
         Year = year;
         CommercialValue = commercialValue < 0

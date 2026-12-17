@@ -23,6 +23,7 @@ public class GetVehicleUseCase(IGenericRespository<Domain.Entities.Vehicle> _veh
             return ResultT<GetVehicleResponse>.Success(new GetVehicleResponse(
                 vehicle.Id,
                 vehicle.Plate,
+                vehicle.Brand,
                 vehicle.Model,
                 vehicle.Year,
                 vehicle.CommercialValue

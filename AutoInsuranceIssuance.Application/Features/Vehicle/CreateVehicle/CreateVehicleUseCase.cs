@@ -10,6 +10,7 @@ public sealed class CreateVehicleUseCase(IGenericRespository<Domain.Entities.Veh
         try
         {
             ArgumentNullException.ThrowIfNull(request.Plate, nameof(request));
+            ArgumentNullException.ThrowIfNull(request.Brand, nameof(request));
             ArgumentNullException.ThrowIfNull(request.Model, nameof(request));
             ArgumentNullException.ThrowIfNull(request.Year, nameof(request));
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(request.CommercialValue, nameof(request));
@@ -43,6 +44,7 @@ public sealed class CreateVehicleUseCase(IGenericRespository<Domain.Entities.Veh
 
             var vehicle = new Domain.Entities.Vehicle(
                 request.Plate,
+                request.Brand,
                 request.Model,
                 request.Year,
                 request.CommercialValue
@@ -53,6 +55,7 @@ public sealed class CreateVehicleUseCase(IGenericRespository<Domain.Entities.Veh
             return ResultT<CreateVehicleResponse>.Success(new CreateVehicleResponse(
                 vehicle.Id,
                 vehicle.Plate,
+                vehicle.Brand,
                 vehicle.Model,
                 vehicle.Year,
                 vehicle.CommercialValue

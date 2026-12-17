@@ -17,8 +17,17 @@ public class VehicleConfiguration
             .HasColumnName("VehicleId")
             .ValueGeneratedOnAdd();
         
+        builder.HasIndex(x => x.Plate)
+            .IsUnique();
+        
         builder.Property(x => x.Plate)
             .HasColumnName("VehiclePlate")
+            .HasColumnType("nvarchar")
+            .HasMaxLength(128)
+            .IsRequired();
+        
+        builder.Property(x => x.Brand)
+            .HasColumnName("VehicleBrand")
             .HasColumnType("nvarchar")
             .HasMaxLength(128)
             .IsRequired();
@@ -45,25 +54,28 @@ public class VehicleConfiguration
 
         builder.HasData(
             new Vehicle(
-                "0012-120M", 
-                "Toyota Camry", 
-                "2020", 
+                "0012-120M",
+                "Toyota",
+                "Camry",
+                "2020",
                 25000m,
-                true ,
+                true,
                 -1
             ),
             new Vehicle(
                 "ABC-5678",
-                "Honda Accord", 
-                "2019", 
+                "Honda",
+                "Accord",
+                "2019",
                 22000m,
                 true,
                 -2
             ),
             new Vehicle(
                 "ABC-1234",
-                "Ford Mustang", 
-                "2021", 
+                "Ford",
+                "Mustang",
+                "2021",
                 35000m,
                 true,
                 -3
