@@ -90,7 +90,7 @@ Esta opción ejecuta la API directamente en tu máquina usando el SDK de .NET 9 
    dotnet restore AutoInsuranceIssuance.sln
    dotnet build AutoInsuranceIssuance.sln
    ```
-4. **Instalar `dotnet-ef` (si no lo tienes instalado)**
+4. **Instalar `dotnet-ef --version 9.0.0` (si no lo tienes instalado)**
    Comprueba si está disponible:
 
    ```bash
@@ -100,7 +100,7 @@ Esta opción ejecuta la API directamente en tu máquina usando el SDK de .NET 9 
    Si no existe, instálalo de forma global:
 
    ```bash
-   dotnet tool install --global dotnet-ef
+   dotnet tool install --global dotnet-ef --version 9.0.0
    ```
 5. **Aplicar las migraciones a SQL Server**
    En modo manual las migraciones no se ejecutan automáticamente al arrancar, por lo que debes aplicarlas antes de iniciar la API:
