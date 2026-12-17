@@ -46,6 +46,18 @@ public class PolicyRepository(IDbContextFactory<AutoInsuranceIssuanceDbContext> 
     public async Task<Policy> CreatePolicy(Policy policy, CancellationToken cancellationToken = default)
     {
         await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+
+        if (policy.Customer is not null)
+            context.Entry(policy.Customer).State = EntityState.Unchanged;
+
+        if (policy.Vehicle is not null)
+            context.Entry(policy.Vehicle).State = EntityState.Unchanged;
+
+        foreach (var coverage in policy.Coverages)
+        {
+            context.Entry(coverage).State = EntityState.Unchanged;
+        }
+
         context.Policies.Add(policy);
         await context.SaveChangesAsync(cancellationToken);
         return policy;
