@@ -23,6 +23,7 @@ public class PolicyRepository(IDbContextFactory<AutoInsuranceIssuanceDbContext> 
     {
         await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
         return await context.Policies
+            .Where(p => p.IsActive)
             .Include(p => p.Customer)
             .Include(p => p.Vehicle)
             .Include(p => p.Coverages)
@@ -34,6 +35,7 @@ public class PolicyRepository(IDbContextFactory<AutoInsuranceIssuanceDbContext> 
     {
         await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
         return await context.Policies
+            .Where(p => p.IsActive)
             .Include(p => p.Customer)
             .Include(p => p.Vehicle)
             .Include(p => p.Coverages)
@@ -60,10 +62,10 @@ public class PolicyRepository(IDbContextFactory<AutoInsuranceIssuanceDbContext> 
     public async Task<Policy> CancelPolicy(int id, CancellationToken cancellationToken = default)
     {
         await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
-        var policy = await context.Policies.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
-        if (policy == null)
+        var policy = await context.Policies.FirstOrDefaultAsync(p => p.Id == id && p.IsActive, cancellationToken);
+        if(policy == null)
         {
-            throw new InvalidOperationException("Policy not found.");
+            throw new InvalidOperationException($"Policy with ID {id} not found or already cancelled.");
         }
         policy.Cancel();
         context.Policies.Update(policy);

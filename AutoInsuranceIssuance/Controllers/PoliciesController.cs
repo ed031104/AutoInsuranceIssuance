@@ -34,14 +34,14 @@ public class PoliciesController(
     }
 
     [HttpGet]
-    [Route("{int:policyNumber}")]
+    [Route("{id:int}")]
     [ProducesResponseType(typeof(GetPolicyResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<ActionResult> Get(int policyNumber, CancellationToken cancellationToken)
+    public async Task<ActionResult> Get(int id, CancellationToken cancellationToken)
     {
-        var result = await getPolicyUseCase.ExecuteAsync(policyNumber, cancellationToken);
+        var result = await getPolicyUseCase.ExecuteAsync(id, cancellationToken);
         return result.IsSuccess
             ? Ok(result.Value)
             : result.ToProblemDetails();
@@ -61,7 +61,7 @@ public class PoliciesController(
             : result.ToProblemDetails();
     }
 
-    [HttpDelete("{int:id}")]
+    [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]

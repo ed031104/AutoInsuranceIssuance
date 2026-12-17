@@ -38,6 +38,11 @@ public class PolicyConfiguration
             .HasColumnType("decimal(18,2)")
             .HasColumnName("PolicyTotalPremium")
             .IsRequired();
+        
+        builder.Property(x => x.IsActive)
+            .HasColumnName("PolicyIsActive")
+            .HasColumnType("bit")
+            .IsRequired();
 
         builder.HasOne(p => p.Customer)
             .WithMany(c => c.Policies)
