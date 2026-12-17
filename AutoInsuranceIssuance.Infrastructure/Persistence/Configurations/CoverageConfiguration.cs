@@ -35,6 +35,11 @@ public class CoverageConfiguration
             .IsRequired()
             .HasColumnType("decimal(18,2)");
         
+        builder.Property(x => x.IsActive)
+            .HasColumnName("CoverageIsActive")
+            .HasColumnType("bit")
+            .IsRequired();
+
         builder.HasData(
             new Coverage(
                 "Responsabilidad civil", 

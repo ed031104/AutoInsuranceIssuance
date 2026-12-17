@@ -37,6 +37,11 @@ public class CustomerConfiguration
             .IsRequired()
             .HasMaxLength(100);
         
+        builder.Property(x => x.IsActive)
+            .HasColumnName("CustomerIsActive")
+            .HasColumnType("bit")
+            .IsRequired();
+
         builder.HasData(
             new Customer(
                 1, 
