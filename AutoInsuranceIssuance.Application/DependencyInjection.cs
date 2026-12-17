@@ -8,6 +8,7 @@ using AutoInsuranceIssuance.Application.Features.Customer.GetCustomer;
 using AutoInsuranceIssuance.Application.Features.Customer.GetCustomers;
 using AutoInsuranceIssuance.Application.Features.Policies.CancelPolicy;
 using AutoInsuranceIssuance.Application.Features.Policies.CreatePolicy;
+using AutoInsuranceIssuance.Application.Features.Policies.CreatePolicy.Services;
 using AutoInsuranceIssuance.Application.Features.Policies.GetPolicies;
 using AutoInsuranceIssuance.Application.Features.Policies.GetPolicy;
 using AutoInsuranceIssuance.Application.Features.Vehicle.CreateVehicle;
@@ -25,6 +26,10 @@ public static class DependencyInjection
         services.AddScoped<CancelPolicyUseCase>();
         services.AddScoped<GetPolicyUseCase>();
         services.AddScoped<GetPoliciesResponse>();
+        services.AddScoped<PolicyCustomerService>();
+        services.AddScoped<PolicyVehicleService>();
+        services.AddScoped<PolicyCoverageService>();
+        services.AddScoped<PolicyIssuanceService>();
         services.AddScoped<CreatePolicyUseCase>();
 
         services.AddScoped<CreateCoverageUseCase>();
