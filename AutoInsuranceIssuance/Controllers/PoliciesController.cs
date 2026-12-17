@@ -29,7 +29,7 @@ public class PoliciesController(
     {
         var result = await createPolicyUseCase.ExecuteAsync(request, cancellationToken);
         return result.IsSuccess
-            ? CreatedAtAction(nameof(Get), new { policyNumber = result.Value.PolicyNumber }, result.Value)
+            ? CreatedAtAction(nameof(GetById), new { id = result.Value.PolicyId }, result.Value)
             : result.ToProblemDetails();
     }
 
@@ -39,7 +39,7 @@ public class PoliciesController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<ActionResult> Get(int id, CancellationToken cancellationToken)
+    public async Task<ActionResult> GetById(int id, CancellationToken cancellationToken)
     {
         var result = await getPolicyUseCase.ExecuteAsync(id, cancellationToken);
         return result.IsSuccess
