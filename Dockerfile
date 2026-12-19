@@ -17,7 +17,10 @@ RUN dotnet restore "AutoInsuranceIssuance/AutoInsuranceIssuance.csproj"
 
 COPY . .
 WORKDIR "/src/AutoInsuranceIssuance"
+RUN dotnet build "./AutoInsuranceIssuance.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "./AutoInsuranceIssuance.csproj" -c $BUILD_CONFIGURATION -o /app/publish --no-restore /p:UseAppHost=false
 
 FROM base AS final
