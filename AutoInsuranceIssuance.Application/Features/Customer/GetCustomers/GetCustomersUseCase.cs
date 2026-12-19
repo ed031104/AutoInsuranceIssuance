@@ -13,21 +13,12 @@ public sealed class GetCustomersUseCase(IGenericRespository<Domain.Entities.Cust
         {
             var customers = await customerRepository.GetAll(customer => customer.IsActive, cancellationToken);
 
-            if (!customers.Any())
-            {
-                return ResultT<IEnumerable<GetCustomerResponse>>.Failure(new Error(
-                    ErrorCode.CustomerNotFound,
-                    "No customers found.",
-                    Errortype.NotFound
-                ));
-            }
-
             var customerResponses = customers.Select(customer => new GetCustomerResponse(
                 customer.Id,
                 customer.Name,
                 customer.Identification,
                 customer.Email
-            ));
+            )).ToList();
 
             return ResultT<IEnumerable<GetCustomerResponse>>.Success(customerResponses);
         }
