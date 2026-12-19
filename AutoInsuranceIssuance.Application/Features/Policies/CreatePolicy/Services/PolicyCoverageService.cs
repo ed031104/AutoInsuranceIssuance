@@ -11,26 +11,26 @@ public sealed class PolicyCoverageService(
         IEnumerable<int> coverageIds,
         CancellationToken cancellationToken)
     {
-        var requestedIds = coverageIds.ToList();
+        var requestedIds = coverageIds.Distinct().ToList();
+        if (requestedIds.Count == 0)
+        {
+            return ResultT<IReadOnlyList<Domain.Entities.Coverage>>.Failure(new Error(
+                ErrorCode.PolicyEmptyCoverages,
+                "At least one coverage must be provided to issue a policy.",
+                Errortype.Validation));
+        }
+
         var coverages = (await repositoryCoverage.GetAll(
-            c => requestedIds.Contains(c.Id),
+            c => requestedIds.Contains(c.Id) && c.IsActive,
             cancellationToken
         )).ToList();
 
         var missingCoverageIds = requestedIds.Except(coverages.Select(c => c.Id)).ToList();
-        if (missingCoverageIds.Any())
+        if (missingCoverageIds.Count > 0)
         {
             return ResultT<IReadOnlyList<Domain.Entities.Coverage>>.Failure(new Error(
                 ErrorCode.CoverageNotFound,
                 $"Coverage with ID [{string.Join(", ", missingCoverageIds)}] not found.",
-                Errortype.NotFound));
-        }
-
-        if (!coverages.Any())
-        {
-            return ResultT<IReadOnlyList<Domain.Entities.Coverage>>.Failure(new Error(
-                ErrorCode.CoverageNotFound,
-                $"Coverage with ID [{string.Join(",", requestedIds)}] not found.",
                 Errortype.NotFound));
         }
 

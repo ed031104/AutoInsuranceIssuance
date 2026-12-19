@@ -12,7 +12,7 @@ public sealed class PolicyCustomerService(
         CancellationToken cancellationToken)
     {
         var customer = await repositoryCustomer.GetAsync(
-            c => c.Id == customerId,
+            c => c.Id == customerId && c.IsActive,
             cancellationToken
         );
 
