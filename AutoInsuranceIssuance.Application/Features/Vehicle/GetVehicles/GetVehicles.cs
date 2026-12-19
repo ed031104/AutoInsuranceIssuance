@@ -12,15 +12,6 @@ public class GetVehicles(IGenericRespository<Domain.Entities.Vehicle> _vehicleRe
         {
             var vehicles = await _vehicleRepository.GetAll(v => v.IsActive, cancellationToken);
 
-            if (!vehicles.Any())
-            {
-                return ResultT<IEnumerable<GetVehicleResponse>>.Failure(new Error(
-                    ErrorCode.VehicleNotFound,
-                    "No vehicles found.",
-                    Errortype.NotFound
-                ));
-            }
-            
             var vehicleResponses = vehicles.Select(vehicle => new GetVehicleResponse(
                 vehicle.Id,
                 vehicle.Plate,
@@ -28,7 +19,7 @@ public class GetVehicles(IGenericRespository<Domain.Entities.Vehicle> _vehicleRe
                 vehicle.Model,
                 vehicle.Year,
                 vehicle.CommercialValue
-            ));
+            )).ToList();
 
             return ResultT<IEnumerable<GetVehicleResponse>>.Success(vehicleResponses);
         }
