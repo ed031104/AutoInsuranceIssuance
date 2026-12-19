@@ -8,7 +8,7 @@ public interface IPolicyRepository
     /// <param name="policyNumber">The policy number to search for.</param>
     /// <param name="cancellationToken">A token used to cancel the operation.</param>
     /// <returns>The policy matching the specified policy number.</returns>
-    Task<Policy> GetPolicy(
+    Task<Policy?> GetPolicy(
         string policyNumber,
         CancellationToken cancellationToken = default
     );
@@ -17,7 +17,7 @@ public interface IPolicyRepository
     /// <param name="policyNumber">The numeric policy number to search for.</param>
     /// <param name="cancellationToken">A token used to cancel the operation.</param>
     /// <returns>The policy matching the specified policy number.</returns>
-    Task<Policy> GetPolicy(
+    Task<Policy?> GetPolicy(
         int policyNumber,
         CancellationToken cancellationToken = default
     );

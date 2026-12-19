@@ -8,7 +8,7 @@ namespace AutoInsuranceIssuance.Infrastructure.Persistence.Repositories;
 public class PolicyRepository(IDbContextFactory<AutoInsuranceIssuanceDbContext> dbContextFactory)
     : IPolicyRepository
 {
-    public async Task<Policy> GetPolicy(string policyNumber, CancellationToken cancellationToken = default)
+    public async Task<Policy?> GetPolicy(string policyNumber, CancellationToken cancellationToken = default)
     {
         await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
         return await context.Policies
@@ -19,7 +19,7 @@ public class PolicyRepository(IDbContextFactory<AutoInsuranceIssuanceDbContext> 
             .FirstOrDefaultAsync(p => p.Number == policyNumber, cancellationToken);
     }
 
-    public async Task<Policy> GetPolicy(int policyNumber, CancellationToken cancellationToken = default)
+    public async Task<Policy?> GetPolicy(int policyNumber, CancellationToken cancellationToken = default)
     {
         await using var context = await dbContextFactory.CreateDbContextAsync(cancellationToken);
         return await context.Policies
@@ -51,7 +51,9 @@ public class PolicyRepository(IDbContextFactory<AutoInsuranceIssuanceDbContext> 
             context.Entry(policy.Customer).State = EntityState.Unchanged;
 
         if (policy.Vehicle is not null)
-            context.Entry(policy.Vehicle).State = EntityState.Unchanged;
+            context.Entry(policy.Vehicle).State = policy.Vehicle.Id == 0
+                ? EntityState.Added
+                : EntityState.Unchanged;
 
         foreach (var coverage in policy.Coverages)
         {
