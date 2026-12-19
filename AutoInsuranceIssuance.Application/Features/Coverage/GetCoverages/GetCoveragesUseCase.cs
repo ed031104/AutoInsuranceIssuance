@@ -13,21 +13,12 @@ public sealed class GetCoveragesUseCase(IGenericRespository<Domain.Entities.Cove
         {
             var coverages = await coverageRepository.GetAll(coverage => coverage.IsActive, cancellationToken);
 
-            if (!coverages.Any())
-            {
-                return ResultT<IEnumerable<GetCoverageResponse>>.Failure(new Error(
-                    ErrorCode.CoverageNotFound,
-                    "No coverages found.",
-                    Errortype.NotFound
-                ));
-            }
-
             var coverageResponses = coverages.Select(coverage => new GetCoverageResponse(
                 coverage.Id,
                 coverage.Name,
                 coverage.Description,
                 coverage.Ammount
-            ));
+            )).ToList();
 
             return ResultT<IEnumerable<GetCoverageResponse>>.Success(coverageResponses);
         }
