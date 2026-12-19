@@ -36,6 +36,7 @@ public class PoliciesController(
     [HttpGet]
     [Route("{id:int}")]
     [ProducesResponseType(typeof(GetPolicyResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
@@ -49,9 +50,7 @@ public class PoliciesController(
 
     [HttpGet]
     [Route("")]
-    [ProducesResponseType(typeof(GetPoliciesUseCase), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    [ProducesResponseType(typeof(IReadOnlyList<GetPolicyResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> GetAll(CancellationToken cancellationToken)
     {

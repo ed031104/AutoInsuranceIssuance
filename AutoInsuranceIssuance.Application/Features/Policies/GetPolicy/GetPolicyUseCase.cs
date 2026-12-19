@@ -52,19 +52,19 @@ public sealed class GetPolicyUseCase(IPolicyRepository _policyRepository)
 
             return ResultT<GetPolicyResponse>.Success(response);
         }
-        catch (ArgumentOutOfRangeException e)
+        catch (ArgumentOutOfRangeException)
         {
             return ResultT<GetPolicyResponse>.Failure(new Error(
                 ErrorCode.InvalidPolicyId,
-                $"The provided policy id {id} is invalid: {e.Message}",
+                $"The property '{nameof(id)}' must be greater than zero.",
                 Errortype.BadRequest
             ));
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return ResultT<GetPolicyResponse>.Failure(new Error(
                 ErrorCode.InternalServerError,
-                $"An error occurred while retrieving the policy with id {id}: {e.Message}",
+                "An unexpected error occurred while retrieving the policy.",
                 Errortype.InternalServerError
             ));
         }

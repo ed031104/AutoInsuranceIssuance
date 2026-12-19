@@ -1,10 +1,13 @@
 using AutoInsuranceIssuance.Application.Abstractions.Persistence;
 using AutoInsuranceIssuance.Application.Common;
 using AutoInsuranceIssuance.Application.Features.Policies.GetPolicy;
+using Microsoft.Extensions.Logging;
 
 namespace AutoInsuranceIssuance.Application.Features.Policies.GetPolicies;
 
-public sealed class GetPoliciesUseCase(IPolicyRepository _policyRepository)
+public sealed class GetPoliciesUseCase(
+    IPolicyRepository _policyRepository,
+    ILogger<GetPoliciesUseCase> _logger)
 {
     public async Task<ResultT<IReadOnlyList<GetPolicyResponse>>> ExecuteAsync(CancellationToken cancellationToken)
     {
@@ -13,15 +16,6 @@ public sealed class GetPoliciesUseCase(IPolicyRepository _policyRepository)
             var policies = await _policyRepository.GetPolicies(cancellationToken);
             var responseList = new List<GetPolicyResponse>();
 
-            if (!policies.Any())
-            {
-                return  ResultT<IReadOnlyList<GetPolicyResponse>>.Failure(new Error( 
-                    ErrorCode.PolicyNotFound,
-                    "No policies were found in the system.",
-                    Errortype.NotFound
-                ));
-            }
-            
             foreach (var policy in policies)
             {
                 var response = new GetPolicyResponse(
@@ -57,9 +51,10 @@ public sealed class GetPoliciesUseCase(IPolicyRepository _policyRepository)
         }
         catch (Exception e)
         {
+            _logger.LogError(e, "Unexpected error while retrieving policies");
             return ResultT<IReadOnlyList<GetPolicyResponse>>.Failure(new Error(
                 ErrorCode.InternalServerError,
-                $"An unexpected error occurred while retrieving policies: {e.Message}",
+                "An unexpected error occurred while retrieving policies.",
                 Errortype.InternalServerError
             ));
         }
