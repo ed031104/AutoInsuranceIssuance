@@ -45,7 +45,7 @@ public interface IGenericRespository<TEntity> where TEntity : class
     /// <param name="predicate">An optional expression used to filter entities.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the operation.</param>
     /// <returns>The matching entity, or the default value if no entity is found.</returns>
-    Task<TEntity> GetAsync(
+    Task<TEntity?> GetAsync(
         Expression<Func<TEntity, bool>>? predicate = null, 
         CancellationToken cancellationToken = default
     );
