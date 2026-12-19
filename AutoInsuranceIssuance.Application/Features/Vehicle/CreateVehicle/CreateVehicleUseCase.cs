@@ -9,11 +9,12 @@ public sealed class CreateVehicleUseCase(IGenericRespository<Domain.Entities.Veh
     {
         try
         {
-            ArgumentNullException.ThrowIfNull(request.Plate, nameof(request));
-            ArgumentNullException.ThrowIfNull(request.Brand, nameof(request));
-            ArgumentNullException.ThrowIfNull(request.Model, nameof(request));
-            ArgumentNullException.ThrowIfNull(request.Year, nameof(request));
-            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(request.CommercialValue, nameof(request));
+            ArgumentNullException.ThrowIfNull(request, nameof(request));
+            ArgumentNullException.ThrowIfNull(request.Plate, nameof(request.Plate));
+            ArgumentNullException.ThrowIfNull(request.Brand, nameof(request.Brand));
+            ArgumentNullException.ThrowIfNull(request.Model, nameof(request.Model));
+            ArgumentNullException.ThrowIfNull(request.Year, nameof(request.Year));
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(request.CommercialValue, nameof(request.CommercialValue));
             if(request.Year.Length != 4 || !int.TryParse(request.Year, out _))
             {
                 return ResultT<CreateVehicleResponse>.Failure(new Error(
@@ -30,15 +31,6 @@ public sealed class CreateVehicleUseCase(IGenericRespository<Domain.Entities.Veh
                     ErrorCode.DuplicateVehicle,
                     $"A vehicle with the plate '{request.Plate}' already exists.",
                     Errortype.Conflict
-                ));
-            }
-
-            if (request.Year.Length > 4)
-            {
-                return ResultT<CreateVehicleResponse>.Failure(new Error(
-                    ErrorCode.InvalidInput,
-                    "The property 'Year' must be a string with a maximum length of 4 characters.",
-                    Errortype.Validation
                 ));
             }
 
@@ -77,11 +69,11 @@ public sealed class CreateVehicleUseCase(IGenericRespository<Domain.Entities.Veh
                 Errortype.Validation
             ));
         }
-        catch (Exception e)
+        catch (Exception)
         {
             return ResultT<CreateVehicleResponse>.Failure(new Error(
                 ErrorCode.InternalServerError,
-                $"An unexpected error occurred while creating the vehicle: {e.Message}",
+                "An unexpected error occurred while creating the vehicle.",
                 Errortype.InternalServerError
             ));
         }
