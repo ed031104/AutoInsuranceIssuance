@@ -36,7 +36,7 @@ public static class ResultExtensions
         var problemDetails = new ProblemDetails
         {
             Status = statusCode,
-            Title = nameof(resultT.Error.Code),
+            Title = Enum.GetName(resultT.Error.Code),
             Detail = resultT.Error.Description
         };
 
@@ -51,6 +51,8 @@ public static class ResultExtensions
         return type switch
         {
             Errortype.Validation => StatusCodes.Status400BadRequest,
+            Errortype.BadRequest => StatusCodes.Status400BadRequest,
+            Errortype.Forbidden => StatusCodes.Status403Forbidden,
             Errortype.NotFound => StatusCodes.Status404NotFound,
             Errortype.Conflict => StatusCodes.Status409Conflict,
             Errortype.BusinessRule => StatusCodes.Status422UnprocessableEntity,
